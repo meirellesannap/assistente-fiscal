@@ -40,6 +40,13 @@ Esta lista é parte da entrega: o que a ferramenta **não** faz, ou faz com ress
 | Docker não estava disponível. | `implantacao/Dockerfile.*` e `docker-compose.yml` **não foram executados**. A implantação testada é a nativa (`./iniciar.sh`). |
 | Testado em Linux com Chromium. | Outros navegadores modernos devem funcionar (sem recursos experimentais), mas não foram testados. |
 
+## Publicação aberta (sem login)
+
+| Limitação | Alternativa |
+|---|---|
+| Qualquer pessoa com o endereço pode usar a ferramenta. | Decisão da responsável pelo projeto. Nada fica armazenado, então um usuário não vê dados de outro; o limite por IP reduz abuso. Para restringir depois, basta definir `APP_USUARIO` e `APP_SENHA` no `.env` e reiniciar o serviço. |
+| A consulta de CNPJ pela BrasilAPI tem limite de uso do próprio serviço. | Em caso de excesso, a ferramenta mostra "fonte indisponível" e permite a entrada manual. |
+
 ## Monitoramento
 
 | Limitação | Alternativa |

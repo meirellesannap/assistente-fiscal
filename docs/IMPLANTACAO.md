@@ -1,7 +1,37 @@
 # Implantação
 
-> **A ferramenta não foi publicada na internet.** Qualquer publicação depende de autorização expressa da empresa.
-> As decisões abaixo (servidor, domínio, certificado, controle de acesso) são da empresa; nenhuma credencial foi criada.
+> A publicação na internet, **aberta e sem login**, foi autorizada pela responsável pelo projeto. Servidor, domínio e
+> pagamento da hospedagem são providenciados por ela; nenhuma credencial foi criada pelo desenvolvimento.
+
+## Opção recomendada — servidor na internet com instalador automático
+
+Para quem não tem equipe de TI. Requisitos: um servidor (VPS) com **Ubuntu 24.04**, **4 GB de memória** ou mais
+(a ferramenta usa cerca de 1,6 GB), portas 80 e 443 liberadas, e o projeto em um repositório git acessível pelo servidor.
+
+No terminal do servidor (a maioria das hospedagens oferece um terminal no próprio site):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/<usuario>/<repositorio>/main/scripts/instalar-servidor.sh \
+  | sudo bash -s -- https://github.com/<usuario>/<repositorio>.git
+```
+
+Em cerca de 10 minutos o instalador mostra o endereço, por exemplo `https://203-0-113-10.sslip.io` (endereço
+automático pelo IP, com HTTPS). Com domínio próprio, passe-o como segundo parâmetro, depois de apontar o DNS para o servidor.
+
+O que o instalador faz: instala Java 25, Maven, git e Caddy (HTTPS automático com Let's Encrypt); baixa o projeto e as
+calculadoras oficiais; compila; cria o serviço `assistente-fiscal`, que inicia sozinho com o servidor. As calculadoras e a
+aplicação só aceitam conexões da própria máquina; apenas o HTTPS fica público. Para **atualizar**, rode o mesmo comando.
+
+Proteções para uso aberto: limite de 120 consultas e 30 conferências por minuto por IP (`LIMITE_REQUISICOES_POR_MINUTO`,
+`LIMITE_CALCULOS_POR_MINUTO`), corpo das requisições limitado a 64 KB e área de revisão protegida por chave
+(gerada pelo instalador em `/opt/assistente-fiscal/.env`).
+
+Comandos úteis: `sudo systemctl status assistente-fiscal`, `sudo systemctl restart assistente-fiscal`,
+`sudo journalctl -u assistente-fiscal -n 50`.
+
+O instalador foi testado num Ubuntu 24.04 limpo (instalação, compilação, início pelo usuário do serviço,
+calculadoras restritas à máquina local e teste ponta a ponta). A emissão do certificado HTTPS e o serviço systemd não
+puderam ser testados no ambiente de desenvolvimento.
 
 ## Opção A — servidor Linux (testada)
 

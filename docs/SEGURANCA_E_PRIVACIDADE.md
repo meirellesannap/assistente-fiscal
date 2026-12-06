@@ -29,6 +29,7 @@
 
 | Ameaça | Medida |
 |---|---|
+| Abuso quando publicada sem login | Limite de requisições por IP por minuto (contadores só em memória, sem registrar o IP); corpo das requisições limitado a 64 KB no proxy; motores e aplicação aceitam conexões apenas da própria máquina |
 | Interceptação | HTTPS no proxy reverso (ver IMPLANTACAO.md); motores sem exposição externa |
 | Acesso indevido | Controle de acesso opcional (credencial única via `APP_USUARIO`/`APP_SENHA`, senha guardada com BCrypt em memória) ou SSO/VPN da empresa; área de revisão com chave própria (`APP_ADMIN_TOKEN`), comparada em tempo constante; sem chave configurada, a área responde 403 |
 | Injeção de SQL | Base oficial aberta somente leitura; consultas sempre com parâmetros (`JdbcTemplate` com `?`) |
