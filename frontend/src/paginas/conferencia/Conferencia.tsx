@@ -37,6 +37,7 @@ import {
   type Resposta,
 } from './formulario';
 import ResultadoView from './Resultado';
+import FichaCadastral from '../../componentes/FichaCadastral';
 
 interface DadosServico {
   servico: { codigo: string; descricao: string };
@@ -773,48 +774,13 @@ function BlocoCadastro({ cadastro }: { cadastro: ResultadoCnpj }) {
       </Mensagem>
     );
   }
-  const simNao = (b?: boolean | null) => (b === true ? 'Sim' : b === false ? 'Não' : 'Não informado pela fonte');
   return (
     <div className="bloco" style={{ marginTop: '1rem', background: '#fafbfb' }}>
       <div className="bloco-titulo">
         <h3>Dados cadastrais</h3>
         <span className="etiqueta tipo">Informação cadastral</span>
       </div>
-      <dl className="lista-dados">
-        <dt>Razão social</dt>
-        <dd>{d.razaoSocial ?? '—'}</dd>
-        {d.nomeFantasia && (
-          <>
-            <dt>Nome fantasia</dt>
-            <dd>{d.nomeFantasia}</dd>
-          </>
-        )}
-        <dt>Situação cadastral</dt>
-        <dd>
-          {d.situacaoCadastral ?? '—'}
-          {d.dataSituacaoCadastral && ` desde ${isoParaData(d.dataSituacaoCadastral)}`}
-        </dd>
-        <dt>Município/UF</dt>
-        <dd>{[d.municipio, d.uf].filter(Boolean).join('/') || '—'}</dd>
-        <dt>Optante pelo Simples</dt>
-        <dd>
-          {simNao(d.opcaoSimples)}
-          {d.dataOpcaoSimples && ` (desde ${isoParaData(d.dataOpcaoSimples)})`}
-        </dd>
-        <dt>MEI</dt>
-        <dd>{simNao(d.opcaoMei)}</dd>
-        <dt>CNAE principal</dt>
-        <dd>{d.cnaePrincipal ? `${d.cnaePrincipal.codigo} — ${d.cnaePrincipal.descricao ?? ''}` : '—'}</dd>
-        {d.cnaesSecundarios && d.cnaesSecundarios.length > 0 && (
-          <>
-            <dt>CNAEs secundários</dt>
-            <dd>
-              {d.cnaesSecundarios.slice(0, 6).map((c) => c.codigo).join(', ')}
-              {d.cnaesSecundarios.length > 6 && ` e mais ${d.cnaesSecundarios.length - 6}`}
-            </dd>
-          </>
-        )}
-      </dl>
+      <FichaCadastral d={d} />
       {d.aviso && <Mensagem tipo="atencao">{d.aviso}</Mensagem>}
       <div className="fontes">
         <strong>Fonte:</strong>{' '}

@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
+import FichaCadastral from '../componentes/FichaCadastral';
 import { obter, type Regra, type RespostaConsulta, type ResultadoCnpj } from '../api';
 import {
   Avisos,
@@ -166,22 +167,7 @@ function ConsultaCnpj() {
             <Mensagem tipo="atencao">{c.dados.mensagem}</Mensagem>
           ) : (
             <>
-              <dl className="lista-dados">
-                <dt>Razão social</dt>
-                <dd>{c.dados.dados.razaoSocial ?? '—'}</dd>
-                <dt>Situação cadastral</dt>
-                <dd>{c.dados.dados.situacaoCadastral ?? '—'}</dd>
-                <dt>Município/UF</dt>
-                <dd>{[c.dados.dados.municipio, c.dados.dados.uf].filter(Boolean).join('/')}</dd>
-                <dt>Natureza jurídica</dt>
-                <dd>{c.dados.dados.naturezaJuridica ?? '—'}</dd>
-                <dt>Simples Nacional</dt>
-                <dd>{c.dados.dados.opcaoSimples == null ? 'Não informado pela fonte' : c.dados.dados.opcaoSimples ? 'Optante' : 'Não optante'}</dd>
-                <dt>MEI</dt>
-                <dd>{c.dados.dados.opcaoMei == null ? 'Não informado pela fonte' : c.dados.dados.opcaoMei ? 'Sim' : 'Não'}</dd>
-                <dt>CNAE principal</dt>
-                <dd>{c.dados.dados.cnaePrincipal ? `${c.dados.dados.cnaePrincipal.codigo} — ${c.dados.dados.cnaePrincipal.descricao ?? ''}` : '—'}</dd>
-              </dl>
+              <FichaCadastral d={c.dados.dados} />
               {c.dados.dados.aviso && <Mensagem tipo="atencao">{c.dados.dados.aviso}</Mensagem>}
             </>
           )}

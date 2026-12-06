@@ -56,6 +56,47 @@ class CnpjServiceTest {
     }
 
     @Test
+    void trazSituacaoCadastralCompletaERegimeTributarioPorAno() {
+        http.responder(Resposta.json(200, """
+                {"cnpj":"11222333000181","razao_social":"EMPRESA FICTICIA DE TESTES LTDA",
+                 "descricao_situacao_cadastral":"ATIVA","descricao_motivo_situacao_cadastral":"SEM MOTIVO",
+                 "data_inicio_atividade":"2005-11-03","descricao_identificador_matriz_filial":"MATRIZ",
+                 "capital_social":150000.5,"descricao_tipo_de_logradouro":"RUA","logradouro":"DAS FLORES",
+                 "numero":"100","complemento":"","bairro":"CENTRO","cep":"29000000",
+                 "opcao_pelo_simples":false,"data_exclusao_do_simples":"2019-12-31",
+                 "regime_tributario":[
+                   {"ano":2022,"forma_de_tributacao":"LUCRO PRESUMIDO","quantidade_de_escrituracoes":1,"cnpj_da_scp":null},
+                   {"ano":2024,"forma_de_tributacao":"LUCRO REAL","quantidade_de_escrituracoes":1,"cnpj_da_scp":null},
+                   {"ano":2024,"forma_de_tributacao":"LUCRO PRESUMIDO","quantidade_de_escrituracoes":1,"cnpj_da_scp":"99888777000166"}],
+                 "qsa":[{"nome_socio":"FULANO FICTICIO","qualificacao_socio":"Sócio-Administrador","data_entrada_sociedade":"2005-11-03"}]}
+                """));
+        var d = service.consultar("11222333000181").dados();
+        assertNull(d.motivoSituacaoCadastral(), "'SEM MOTIVO' não é exibido");
+        assertEquals("2005-11-03", d.dataInicioAtividade());
+        assertEquals("MATRIZ", d.matrizFilial());
+        assertEquals(new java.math.BigDecimal("150000.5"), d.capitalSocial());
+        assertEquals("RUA DAS FLORES, 100, CENTRO", d.endereco());
+        assertEquals("2019-12-31", d.dataExclusaoSimples());
+        assertEquals(2, d.regimesTributarios().size(), "escrituração de SCP é descartada");
+        assertEquals(2024, d.regimesTributarios().get(0).ano(), "ano mais recente primeiro");
+        assertEquals("LUCRO REAL", d.regimesTributarios().get(0).formaTributacao());
+        assertEquals("FULANO FICTICIO", d.socios().get(0).nome());
+    }
+
+    @Test
+    void regimeTributarioEmFormatoDeTextoESemCampos() {
+        http.responder(Resposta.json(200, """
+                {"razao_social":"X","regime_tributario":["LUCRO PRESUMIDO (2023)"]}
+                """));
+        var d = service.consultar("11222333000181").dados();
+        assertEquals(2023, d.regimesTributarios().get(0).ano());
+        assertEquals("LUCRO PRESUMIDO", d.regimesTributarios().get(0).formaTributacao());
+        assertTrue(d.socios().isEmpty());
+        assertNull(d.capitalSocial());
+        assertNull(d.endereco());
+    }
+
+    @Test
     void cnpjNaoEncontrado() {
         http.responder(Resposta.json(404, "{\"message\":\"not found\"}"));
         assertEquals(CnpjService.Situacao.NAO_ENCONTRADO, service.consultar("11222333000181").situacao());

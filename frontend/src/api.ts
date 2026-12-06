@@ -123,6 +123,20 @@ export interface DadosCadastrais {
   cnaePrincipal?: { codigo: string; descricao?: string };
   cnaesSecundarios?: { codigo: string; descricao?: string }[];
   naturezaJuridica?: string;
+  porte?: string;
+  dataExclusaoSimples?: string;
+  dataInicioAtividade?: string;
+  matrizFilial?: string;
+  motivoSituacaoCadastral?: string;
+  situacaoEspecial?: string;
+  dataSituacaoEspecial?: string;
+  capitalSocial?: number | null;
+  endereco?: string;
+  cep?: string;
+  dataOpcaoMei?: string;
+  dataExclusaoMei?: string;
+  regimesTributarios?: { ano?: number | null; formaTributacao: string }[];
+  socios?: { nome: string; qualificacao?: string; dataEntrada?: string }[];
   fonte?: Fonte;
   aviso?: string;
 }

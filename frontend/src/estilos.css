@@ -254,3 +254,32 @@ table.conferencia .selo { white-space: normal; }
   .lateral, .topo-movel, .botoes, .nao-imprimir { display: none !important; }
   .estrutura { display: block; }
 }
+
+/* Ficha cadastral do fornecedor */
+.ficha-secao {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.95rem;
+  color: #3a734b;
+  border-bottom: 1px solid #dfe5e1;
+  padding-bottom: 0.2rem;
+}
+.ficha-secao:first-child {
+  margin-top: 0.25rem;
+}
+details {
+  margin: 0.5rem 0;
+}
+details summary {
+  cursor: pointer;
+  color: #3a734b;
+  font-weight: 600;
+}
+details ul {
+  margin: 0.4rem 0 0 1.2rem;
+  padding: 0;
+}
+.ficha-nota {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  color: #5b6560;
+}
