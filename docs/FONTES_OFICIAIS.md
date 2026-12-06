@@ -1,0 +1,60 @@
+# Fontes oficiais
+
+## Calculadoras da Receita Federal (motores de cálculo)
+
+| Motor | Repositório | Versão | Commit fixado | Data do commit | Licença |
+|---|---|---|---|---|---|
+| Regime Regular | [ReceitaFederal/calculadora-rtc-regime-regular](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular) | 1.7.3 | `0d4b073da96db8d015e50736d1552bbc7623224e` | 26/11/2026 | MIT |
+| Simples Nacional | [ReceitaFederal/calculadora-rtc-simples-nacional](https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional) | 1.0.2 | `a926d5a76095ac0295a6612a9a54db7ffead2396` | 19/11/2026 | MIT |
+
+- **Base de dados oficial:** versão `V0074` (26/11/2026, "Ajusta as vigências das tabelas CLASSIF_NBS_INDOP_LC e
+  INDICADOR_OPERACAO_IBS_CBS"), gerada pelo Flyway a partir dos scripts do repositório do Regime Regular, como manda o
+  README de cada repositório (`./mvnw flyway:migrate -Dflyway.configFiles=./flyway/flyway-pro.conf`).
+- **Execução:** perfil `offline` dos próprios repositórios, sem nenhuma alteração de código.
+- **Testes oficiais** executados na preparação: Regime Regular 1.314 testes e Simples Nacional 376 testes, sem falhas.
+- **Não usado:** o repositório `gerador-danfse`, conforme a especificação do projeto.
+- **Licença:** MIT, © 2026 Receita Federal do Brasil. Cópias em [`motores/licencas/`](../motores/licencas); o arquivo
+  `LICENSE` original acompanha cada repositório baixado e é copiado para a imagem Docker dos motores.
+
+As versões em uso aparecem em tempo real na página **Sobre a ferramenta** (`GET /api/status`).
+
+## Dados cadastrais
+
+| Dado | Fonte | Observação |
+|---|---|---|
+| CNPJ (razão social, situação, município, CNAE, opção pelo Simples/MEI) | [BrasilAPI](https://brasilapi.com.br) ou [Minha Receita](https://minhareceita.org), configurável | Ambos **redistribuem os dados abertos do CNPJ publicados pela Receita Federal**; não são serviços da Receita. A defasagem depende da publicação mensal dos dados abertos. A ferramenta mostra a fonte e a data da consulta e marca a fonte como não oficial. |
+| CNAE | [IBGE — CONCLA](https://concla.ibge.gov.br/) (API `servicodados.ibge.gov.br/api/v2/cnae`) | Classificação oficial; apenas descritiva. |
+
+A consulta oficial e em tempo real ao cadastro do CNPJ exige convênio/credenciamento com a Receita Federal (ex.: API
+CNPJ do Serpro/Receita), o que depende de autorização e contratação pela empresa. Ver
+[INTEGRACAO_RECEITA.md](INTEGRACAO_RECEITA.md).
+
+## Legislação (catálogo `backend/src/main/resources/basenormativa/legislacao.json`)
+
+Atos cadastrados com nome, número, data, órgão, assunto, link oficial, vigência, situação e tributos:
+
+- Constituição Federal; EC 132/2023
+- LC 214/2025 (IBS, CBS, IS); LC 116/2003 (ISS), com LC 157/2016 e LC 175/2020; LC 123/2006 (Simples Nacional)
+- Lei 10.833/2003 (retenção de PIS/COFINS/CSLL); Lei 13.137/2015; Lei 9.430/1996; Lei 8.212/1991 (retenção do INSS)
+- Decreto 9.580/2018 (Regulamento do Imposto de Renda)
+- IN SRF 459/2004; IN RFB 765/2007; IN RFB 2.110/2022 — com link para a busca do SIJUT, pois o endereço direto do ato
+  não pôde ser confirmado no ambiente de desenvolvimento
+- Documentação técnica das duas calculadoras; portais NFS-e, Reforma Tributária, SIJUT, Planalto, DOU e CONFAZ
+
+As fundamentações do IBS/CBS por cClassTrib vêm diretamente da base oficial da calculadora
+(`/dados-abertos/fundamentacoes-legais`).
+
+## Fontes monitoradas (`fontes-monitoradas.json`)
+
+| Fonte | Endereço |
+|---|---|
+| LC 214/2025, EC 132/2023, LC 116/2003, LC 123/2006, Lei 10.833/2003, Decreto 9.580/2018 | Textos compilados no Planalto |
+| Calculadora RTC — Regime Regular e Simples Nacional | Último commit da branch principal (API do GitHub) |
+| Portal da NFS-e e portal da Reforma Tributária | gov.br |
+
+## Regras de conferência
+
+Regras cadastradas pela equipe (`regras.json`, catálogo 1.0.0) citam a norma e o dispositivo
+(artigo/§/inciso) com link. **Todas nascem "pendente de validação"** e precisam ser validadas por especialista
+tributário na área de revisão. Onde o dispositivo não pôde ser confirmado, a ferramenta diz
+"Fundamentação não confirmada" em vez de citar um artigo.

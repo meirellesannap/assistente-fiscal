@@ -1,0 +1,310 @@
+{
+  "versaoCatalogo": "1.0.0",
+  "dataCadastro": "2026-12-06",
+  "observacao": "Regras cadastradas pela equipe de desenvolvimento. Status PENDENTE_VALIDACAO significa que a regra ainda não foi revisada por especialista tributário da empresa. Regras com origem OFICIAL_MOTOR vêm diretamente dos motores e da base oficial da Receita Federal.",
+  "regras": [
+    {
+      "id": "RTC-CALCULO",
+      "tributo": "CBS/IBS",
+      "titulo": "Cálculo da CBS e do IBS pelo motor oficial",
+      "descricao": "Base de cálculo, alíquotas, reduções e valores da CBS e do IBS calculados pela Calculadora RTC oficial da Receita Federal, conforme a classificação tributária (CST/cClassTrib) e a data do fato gerador.",
+      "fundamentacao": [
+        { "norma": "LC 214/2025", "dispositivo": "Conforme a fundamentação vinculada à cClassTrib na base oficial", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ],
+      "vigenciaInicio": "2026-01-01",
+      "origem": "OFICIAL_MOTOR",
+      "statusValidacao": "OFICIAL"
+    },
+    {
+      "id": "RTC-NBS-CCLASSTRIB",
+      "tributo": "CBS/IBS",
+      "titulo": "Classificação tributária compatível com a NBS",
+      "descricao": "A cClassTrib informada na NFS-e deve estar entre as classificações que a tabela oficial associa à NBS do serviço, vigentes na data do fato gerador.",
+      "fundamentacao": [
+        { "norma": "Tabelas oficiais de cClassTrib e NBS (Calculadora RTC)", "dispositivo": "Tabela CLASSIF_NBS_INDOP_LC / NBS aplicáveis", "link": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" }
+      ],
+      "vigenciaInicio": "2026-01-01",
+      "origem": "OFICIAL_MOTOR",
+      "statusValidacao": "OFICIAL"
+    },
+    {
+      "id": "RTC-CST-CCLASSTRIB",
+      "tributo": "CBS/IBS",
+      "titulo": "CST compatível com a cClassTrib",
+      "descricao": "Cada cClassTrib pertence a um único CST na tabela oficial. O CST informado deve ser o CST da cClassTrib.",
+      "fundamentacao": [
+        { "norma": "Tabela oficial de CST e cClassTrib (Calculadora RTC)", "dispositivo": "Situações e classificações tributárias", "link": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" }
+      ],
+      "vigenciaInicio": "2026-01-01",
+      "origem": "OFICIAL_MOTOR",
+      "statusValidacao": "OFICIAL"
+    },
+    {
+      "id": "RTC-LC116-NBS",
+      "tributo": "CBS/IBS",
+      "titulo": "Correlação entre subitem da LC 116/2003 e NBS",
+      "descricao": "Na NFS-e, o subitem da lista de serviços da LC 116/2003 e a NBS devem formar um par previsto no cruzamento oficial da Receita Federal.",
+      "fundamentacao": [
+        { "norma": "Tabela oficial de correlação LC 116 × NBS × cClassTrib (Calculadora RTC)", "dispositivo": "Tabela CLASSIF_NBS_INDOP_LC", "link": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/tree/main/flyway/sql" }
+      ],
+      "vigenciaInicio": "2026-01-01",
+      "origem": "OFICIAL_MOTOR",
+      "statusValidacao": "OFICIAL"
+    },
+    {
+      "id": "RTC-SIMPLES",
+      "tributo": "CBS/IBS",
+      "titulo": "CBS e IBS no Simples Nacional",
+      "descricao": "Para optantes do Simples Nacional, o motor oficial do Simples Nacional determina o regime de apuração e calcula CBS e IBS com as alíquotas efetivas informadas.",
+      "fundamentacao": [
+        { "norma": "LC 214/2025 e LC 123/2006", "dispositivo": "Conforme regras do motor oficial do Simples Nacional", "link": "https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional" }
+      ],
+      "vigenciaInicio": "2027-01-01",
+      "origem": "OFICIAL_MOTOR",
+      "statusValidacao": "OFICIAL"
+    },
+    {
+      "id": "ISS-LISTA",
+      "tributo": "ISS",
+      "titulo": "Serviço deve constar da lista anexa à LC 116/2003",
+      "descricao": "O ISS incide sobre os serviços da lista anexa à LC 116/2003. O código de serviço informado deve ser um subitem vigente dessa lista.",
+      "fundamentacao": [
+        { "norma": "LC 116/2003", "dispositivo": "art. 1º, caput, e lista anexa", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" }
+      ],
+      "vigenciaInicio": "2003-08-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO",
+      "observacao": "A lista de subitens usada na conferência vem da base oficial da Calculadora RTC."
+    },
+    {
+      "id": "ISS-LOCAL-GERAL",
+      "tributo": "ISS",
+      "titulo": "Local de incidência do ISS — regra geral",
+      "descricao": "Regra geral: o serviço considera-se prestado e o imposto devido no local do estabelecimento prestador ou, na falta dele, no domicílio do prestador, exceto nas hipóteses dos incisos do art. 3º.",
+      "fundamentacao": [
+        { "norma": "LC 116/2003", "dispositivo": "art. 3º, caput", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" }
+      ],
+      "vigenciaInicio": "2003-08-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "ISS-LOCAL-EXCECAO",
+      "tributo": "ISS",
+      "titulo": "Local de incidência do ISS — exceções do art. 3º",
+      "descricao": "Para os subitens listados nos incisos do art. 3º, o ISS é devido no local indicado em cada inciso (por exemplo, local da execução da obra ou do estabelecimento do tomador da mão de obra).",
+      "fundamentacao": [
+        { "norma": "LC 116/2003", "dispositivo": "art. 3º, incisos I a XXV", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" }
+      ],
+      "vigenciaInicio": "2003-08-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO",
+      "observacao": "Os incisos XXIII, XXIV e XXV (incluídos pela LC 157/2016) foram objeto de questionamento no STF (ADI 5835). A ferramenta não os aplica automaticamente: sinaliza ATENÇÃO para revisão."
+    },
+    {
+      "id": "ISS-ALIQUOTA-MINIMA",
+      "tributo": "ISS",
+      "titulo": "Alíquota mínima do ISS (2%)",
+      "descricao": "A alíquota mínima do ISS é de 2%, ressalvadas as exceções previstas na própria lei. Não se aplica à alíquota efetiva de optantes do Simples Nacional, regida pela LC 123/2006.",
+      "fundamentacao": [
+        { "norma": "LC 116/2003", "dispositivo": "art. 8º-A, caput (incluído pela LC 157/2016)", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" }
+      ],
+      "vigenciaInicio": "2016-12-30",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "ISS-ALIQUOTA-MAXIMA",
+      "tributo": "ISS",
+      "titulo": "Alíquota máxima do ISS (5%)",
+      "descricao": "A alíquota máxima do ISS é de 5%.",
+      "fundamentacao": [
+        { "norma": "LC 116/2003", "dispositivo": "art. 8º, inciso II", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" }
+      ],
+      "vigenciaInicio": "2003-08-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "ISS-VALOR",
+      "tributo": "ISS",
+      "titulo": "Valor do ISS = base de cálculo × alíquota municipal",
+      "descricao": "A base de cálculo do ISS é o preço do serviço. O valor esperado é a base de cálculo multiplicada pela alíquota prevista na legislação do município de incidência, que deve ser informada pelo analista.",
+      "fundamentacao": [
+        { "norma": "LC 116/2003", "dispositivo": "art. 7º, caput", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" },
+        { "norma": "Legislação do município de incidência", "dispositivo": "Alíquota aplicável ao subitem", "link": null }
+      ],
+      "vigenciaInicio": "2003-08-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "ISS-RESPONSABILIDADE-TOMADOR",
+      "tributo": "ISS",
+      "titulo": "Responsabilidade do tomador pela retenção do ISS",
+      "descricao": "A LC 116/2003 atribui responsabilidade ao tomador pessoa jurídica para determinados subitens. Os municípios podem prever outras hipóteses de retenção em lei própria, que precisam ser verificadas.",
+      "fundamentacao": [
+        { "norma": "LC 116/2003", "dispositivo": "art. 6º, § 2º, inciso II", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" },
+        { "norma": "LC 116/2003", "dispositivo": "art. 6º, caput (responsabilidade definida em lei municipal)", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" }
+      ],
+      "vigenciaInicio": "2003-08-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "ISS-SIMPLES",
+      "tributo": "ISS",
+      "titulo": "ISS de prestador optante do Simples Nacional",
+      "descricao": "Para prestador optante do Simples Nacional, a retenção do ISS, quando cabível, usa a alíquota efetiva informada no documento fiscal, conforme a LC 123/2006. A alíquota mínima de 2% da LC 116/2003 não é aplicada a essa alíquota efetiva.",
+      "fundamentacao": [
+        { "norma": "LC 123/2006", "dispositivo": "art. 21, § 4º", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" }
+      ],
+      "vigenciaInicio": "2006-12-15",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "ISS-TRANSICAO",
+      "tributo": "ISS",
+      "titulo": "Transição do ISS para o IBS",
+      "descricao": "De 2029 a 2032 as alíquotas do ISS são reduzidas gradualmente e, a partir de 2033, o ISS deixa de existir, substituído pelo IBS.",
+      "fundamentacao": [
+        { "norma": "EC 132/2023", "dispositivo": "ADCT, arts. 125 a 133 (incluídos pelo art. 2º da EC 132/2023)", "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+      ],
+      "vigenciaInicio": "2029-01-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "IRRF-PROFISSIONAL",
+      "tributo": "IRRF",
+      "titulo": "IRRF de 1,5% sobre serviços profissionais",
+      "descricao": "Importâncias pagas por pessoa jurídica a outra pessoa jurídica por serviços caracterizadamente de natureza profissional (lista do § 1º) sujeitam-se ao IRRF de 1,5%.",
+      "fundamentacao": [
+        { "norma": "Decreto 9.580/2018 (RIR/2018)", "dispositivo": "art. 714, caput e § 1º", "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9580.htm" }
+      ],
+      "vigenciaInicio": "2018-11-23",
+      "aliquota": 1.5,
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "IRRF-LIMPEZA-MAO-DE-OBRA",
+      "tributo": "IRRF",
+      "titulo": "IRRF de 1% sobre limpeza, conservação, segurança, vigilância e locação de mão de obra",
+      "descricao": "Importâncias pagas por pessoa jurídica a outra pessoa jurídica pela prestação de serviços de limpeza, conservação, segurança, vigilância e locação de mão de obra sujeitam-se ao IRRF de 1%.",
+      "fundamentacao": [
+        { "norma": "Decreto 9.580/2018 (RIR/2018)", "dispositivo": "art. 716", "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9580.htm" }
+      ],
+      "vigenciaInicio": "2018-11-23",
+      "aliquota": 1.0,
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "IRRF-COMISSOES",
+      "tributo": "IRRF",
+      "titulo": "IRRF de 1,5% sobre comissões, corretagens, representação comercial e mediação de negócios",
+      "descricao": "Importâncias pagas a pessoas jurídicas a título de comissões, corretagens ou outra remuneração por representação comercial ou mediação de negócios sujeitam-se ao IRRF de 1,5%.",
+      "fundamentacao": [
+        { "norma": "Decreto 9.580/2018 (RIR/2018)", "dispositivo": "art. 718", "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9580.htm" }
+      ],
+      "vigenciaInicio": "2018-11-23",
+      "aliquota": 1.5,
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "IRRF-SIMPLES",
+      "tributo": "IRRF",
+      "titulo": "Dispensa de IRRF para optante do Simples Nacional",
+      "descricao": "Fica dispensada a retenção do IRRF sobre pagamentos a pessoa jurídica optante pelo Simples Nacional, nas hipóteses da norma.",
+      "fundamentacao": [
+        { "norma": "IN RFB 765/2007", "dispositivo": "art. 1º", "link": "http://normas.receita.fazenda.gov.br/sijut2consulta/consulta.action" }
+      ],
+      "vigenciaInicio": "2007-08-03",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "IRRF-DISPENSA-VALOR",
+      "tributo": "IRRF",
+      "titulo": "Dispensa de retenção de IRRF de valor igual ou inferior a R$ 10,00",
+      "descricao": "É dispensada a retenção do IRRF de valor igual ou inferior a R$ 10,00.",
+      "fundamentacao": [
+        { "norma": "Lei 9.430/1996", "dispositivo": "art. 67", "link": "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm" }
+      ],
+      "vigenciaInicio": "1997-01-01",
+      "limite": 10.0,
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "CSRF-SUJEICAO",
+      "tributo": "PIS/COFINS/CSLL",
+      "titulo": "Retenção de CSLL, COFINS e PIS/Pasep sobre serviços (4,65%)",
+      "descricao": "Pagamentos de pessoa jurídica a outra pessoa jurídica de direito privado pelos serviços listados no art. 30 (limpeza, conservação, manutenção, segurança, vigilância, transporte de valores, locação de mão de obra, assessoria creditícia, mercadológica, gestão de crédito, seleção e riscos, administração de contas a pagar e a receber e serviços profissionais) sujeitam-se à retenção de 4,65%: 1% de CSLL, 3% de COFINS e 0,65% de PIS/Pasep.",
+      "fundamentacao": [
+        { "norma": "Lei 10.833/2003", "dispositivo": "art. 30, caput", "link": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm" },
+        { "norma": "Lei 10.833/2003", "dispositivo": "art. 31, caput", "link": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm" },
+        { "norma": "IN SRF 459/2004", "dispositivo": "Disciplina a retenção", "link": "http://normas.receita.fazenda.gov.br/sijut2consulta/consulta.action" }
+      ],
+      "vigenciaInicio": "2004-02-01",
+      "aliquotas": { "pis": 0.65, "cofins": 3.0, "csll": 1.0 },
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "CSRF-SIMPLES",
+      "tributo": "PIS/COFINS/CSLL",
+      "titulo": "Retenção de CSLL, COFINS e PIS não exigida de optante do Simples Nacional",
+      "descricao": "A retenção do art. 30 não é exigida nos pagamentos a pessoas jurídicas optantes pelo Simples Nacional.",
+      "fundamentacao": [
+        { "norma": "Lei 10.833/2003", "dispositivo": "art. 32", "link": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm" }
+      ],
+      "vigenciaInicio": "2004-02-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "CSRF-DISPENSA-VALOR",
+      "tributo": "PIS/COFINS/CSLL",
+      "titulo": "Dispensa de retenção de valor igual ou inferior a R$ 10,00",
+      "descricao": "É dispensada a retenção de valor igual ou inferior a R$ 10,00, nos termos da norma.",
+      "fundamentacao": [
+        { "norma": "Lei 10.833/2003", "dispositivo": "art. 31, § 3º (redação da Lei 13.137/2015)", "link": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm" }
+      ],
+      "vigenciaInicio": "2015-06-22",
+      "limite": 10.0,
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "PIS-COFINS-EXTINCAO",
+      "tributo": "PIS/COFINS",
+      "titulo": "Extinção do PIS e da COFINS a partir de 2027",
+      "descricao": "A partir de 2027, a CBS passa a ser cobrada integralmente e o PIS e a COFINS deixam de existir. Retenções de PIS e COFINS em fatos geradores a partir dessa data devem ser revistas à luz da legislação vigente.",
+      "fundamentacao": [
+        { "norma": "EC 132/2023", "dispositivo": "ADCT, arts. 125 a 133 (incluídos pelo art. 2º da EC 132/2023)", "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
+        { "norma": "LC 214/2025", "dispositivo": "Disposições de transição", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ],
+      "vigenciaInicio": "2027-01-01",
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    },
+    {
+      "id": "INSS-RETENCAO",
+      "tributo": "INSS",
+      "titulo": "Retenção de 11% de contribuição previdenciária na cessão de mão de obra ou empreitada",
+      "descricao": "A empresa contratante de serviços executados mediante cessão de mão de obra, inclusive em regime de trabalho temporário, deve reter 11% do valor bruto da nota fiscal, observadas as deduções e exceções previstas na regulamentação.",
+      "fundamentacao": [
+        { "norma": "Lei 8.212/1991", "dispositivo": "art. 31, caput", "link": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm" },
+        { "norma": "IN RFB 2.110/2022", "dispositivo": "Disciplina a retenção", "link": "http://normas.receita.fazenda.gov.br/sijut2consulta/consulta.action" }
+      ],
+      "vigenciaInicio": "1999-02-01",
+      "aliquota": 11.0,
+      "origem": "CADASTRO_EQUIPE",
+      "statusValidacao": "PENDENTE_VALIDACAO"
+    }
+  ]
+}

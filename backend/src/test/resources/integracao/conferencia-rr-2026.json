@@ -1,0 +1,9 @@
+{
+ "fornecedor": {"cnpj": "11.222.333/0001-81", "regime": "REGIME_REGULAR", "consultarCadastro": true},
+ "nota": {"numero":"123","dataEmissao":"2026-11-10","municipioPrestador":3205309,"ufPrestador":"ES","municipioPrestacao":3205309,"ufPrestacao":"ES","municipioIncidenciaIss":3205309,
+   "codigoServico":"4.03","descricaoServico":"Consulta médica","valorBruto":1000.00,"descontos":0,"deducoes":0,"baseCalculo":1000.00,
+   "issDestacado":50.00,"issRetido":false,"aliquotaIss":5,"irrf":15.00,"pis":6.50,"cofins":30.00,"csll":10.00},
+ "tomador": {"pessoaJuridica": true},
+ "retencoes": {"naturezaIrrf":"PROFISSIONAL","sujeitoCsrf":"SIM","cessaoMaoDeObra":"NAO","aliquotaIssMunicipal":5},
+ "reforma": {"nbs":"1.2301.21.00","cst":"200","cClassTrib":"200029","cbsDestacada":3.42,"ibsUfDestacado":0.38,"ibsMunDestacado":0}
+}

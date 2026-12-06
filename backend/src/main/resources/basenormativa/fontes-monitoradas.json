@@ -1,0 +1,15 @@
+{
+  "observacao": "Fontes oficiais verificadas periodicamente. Uma mudança detectada entra na fila de revisão técnica; nenhuma regra da ferramenta é alterada automaticamente.",
+  "fontes": [
+    { "id": "lc214", "nome": "LC 214/2025 — texto compilado (Planalto)", "tipo": "PAGINA", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm", "tributos": ["CBS", "IBS", "IS"], "assunto": "Reforma Tributária" },
+    { "id": "ec132", "nome": "EC 132/2023 (Planalto)", "tipo": "PAGINA", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm", "tributos": ["CBS", "IBS", "IS", "ISS"], "assunto": "Reforma Tributária" },
+    { "id": "lc116", "nome": "LC 116/2003 — texto compilado (Planalto)", "tipo": "PAGINA", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm", "tributos": ["ISS"], "assunto": "ISS" },
+    { "id": "lc123", "nome": "LC 123/2006 — texto compilado (Planalto)", "tipo": "PAGINA", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm", "tributos": ["Simples Nacional", "ISS"], "assunto": "Simples Nacional" },
+    { "id": "lei10833", "nome": "Lei 10.833/2003 — texto compilado (Planalto)", "tipo": "PAGINA", "url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm", "tributos": ["PIS", "COFINS", "CSLL"], "assunto": "Retenções federais" },
+    { "id": "rir2018", "nome": "Decreto 9.580/2018 — RIR/2018 (Planalto)", "tipo": "PAGINA", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9580.htm", "tributos": ["IRRF"], "assunto": "Retenções federais" },
+    { "id": "calc-rr", "nome": "Calculadora RTC — Regime Regular (repositório oficial)", "tipo": "GITHUB", "url": "https://api.github.com/repos/ReceitaFederal/calculadora-rtc-regime-regular/commits/main", "linkPublico": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular/commits/main", "tributos": ["CBS", "IBS", "IS"], "assunto": "Motores oficiais" },
+    { "id": "calc-sn", "nome": "Calculadora RTC — Simples Nacional (repositório oficial)", "tipo": "GITHUB", "url": "https://api.github.com/repos/ReceitaFederal/calculadora-rtc-simples-nacional/commits/main", "linkPublico": "https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional/commits/main", "tributos": ["CBS", "IBS"], "assunto": "Motores oficiais" },
+    { "id": "portal-nfse", "nome": "Portal Nacional da NFS-e", "tipo": "PAGINA", "url": "https://www.gov.br/nfse/pt-br", "tributos": ["ISS", "CBS", "IBS"], "assunto": "NFS-e" },
+    { "id": "portal-reforma", "nome": "Portal da Reforma Tributária (Ministério da Fazenda)", "tipo": "PAGINA", "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria", "tributos": ["CBS", "IBS", "IS"], "assunto": "Reforma Tributária" }
+  ]
+}

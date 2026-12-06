@@ -1,0 +1,34 @@
+{
+  "versao": "1.0.0",
+  "statusValidacao": "PENDENTE_VALIDACAO",
+  "observacao": "Correspondência entre subitens da lista da LC 116/2003 e os incisos do art. 3º que deslocam o local de incidência do ISS. Cadastrada pela equipe de desenvolvimento a partir do texto da LC 116/2003 (redação da LC 157/2016); requer revisão de especialista. Itens marcados com 'questionado' não são aplicados automaticamente.",
+  "fundamentacao": { "norma": "LC 116/2003", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" },
+  "excecoes": [
+    { "inciso": "II", "subitens": ["3.05"], "local": "local da instalação dos andaimes, palcos, coberturas e outras estruturas", "referencia": "PRESTACAO" },
+    { "inciso": "III", "subitens": ["7.02", "7.19"], "local": "local da execução da obra", "referencia": "PRESTACAO" },
+    { "inciso": "IV", "subitens": ["7.04"], "local": "local da demolição", "referencia": "PRESTACAO" },
+    { "inciso": "V", "subitens": ["7.05"], "local": "local das edificações em geral, estradas, pontes, portos e congêneres", "referencia": "PRESTACAO" },
+    { "inciso": "VI", "subitens": ["7.09"], "local": "local da execução da varrição, coleta, remoção, tratamento e destinação de lixo e resíduos", "referencia": "PRESTACAO" },
+    { "inciso": "VII", "subitens": ["7.10"], "local": "local da execução da limpeza, manutenção e conservação de vias, logradouros, imóveis e congêneres", "referencia": "PRESTACAO" },
+    { "inciso": "VIII", "subitens": ["7.11"], "local": "local da execução da decoração e jardinagem, do corte e poda de árvores", "referencia": "PRESTACAO" },
+    { "inciso": "IX", "subitens": ["7.12"], "local": "local do controle e tratamento do efluente e de agentes físicos, químicos e biológicos", "referencia": "PRESTACAO" },
+    { "inciso": "XII", "subitens": ["7.16"], "local": "local do florestamento, reflorestamento, semeadura, adubação e congêneres", "referencia": "PRESTACAO" },
+    { "inciso": "XIII", "subitens": ["7.17"], "local": "local da execução dos serviços de escoramento, contenção de encostas e congêneres", "referencia": "PRESTACAO" },
+    { "inciso": "XIV", "subitens": ["7.18"], "local": "local da limpeza e dragagem", "referencia": "PRESTACAO" },
+    { "inciso": "XV", "subitens": ["11.01"], "local": "local onde o bem estiver guardado ou estacionado", "referencia": "PRESTACAO" },
+    { "inciso": "XVI", "subitens": ["11.02"], "local": "local dos bens, semoventes ou domicílio das pessoas vigiados, segurados ou monitorados", "referencia": "PRESTACAO" },
+    { "inciso": "XVII", "subitens": ["11.04"], "local": "local do armazenamento, depósito, carga, descarga, arrumação e guarda do bem", "referencia": "PRESTACAO" },
+    { "inciso": "XVIII", "itens": ["12"], "excetoSubitens": ["12.13"], "local": "local da execução dos serviços de diversão, lazer, entretenimento e congêneres", "referencia": "PRESTACAO" },
+    { "inciso": "XIX", "itens": ["16"], "local": "município onde está sendo executado o transporte", "referencia": "PRESTACAO" },
+    { "inciso": "XX", "subitens": ["17.05"], "local": "estabelecimento do tomador da mão de obra ou, na falta, seu domicílio", "referencia": "TOMADOR" },
+    { "inciso": "XXI", "subitens": ["17.10"], "local": "local da feira, exposição, congresso ou congênere", "referencia": "PRESTACAO" },
+    { "inciso": "XXII", "itens": ["20"], "local": "local do porto, aeroporto, ferroporto, terminal rodoviário, ferroviário ou metroviário", "referencia": "PRESTACAO" },
+    { "inciso": "XXIII", "subitens": ["4.22", "4.23", "5.09"], "local": "domicílio do tomador", "referencia": "TOMADOR", "questionado": true },
+    { "inciso": "XXIV", "subitens": ["15.01"], "local": "domicílio do tomador", "referencia": "TOMADOR", "questionado": true },
+    { "inciso": "XXV", "subitens": ["10.04", "15.09"], "local": "domicílio do tomador", "referencia": "TOMADOR", "questionado": true }
+  ],
+  "responsabilidadeTomador": {
+    "dispositivo": "art. 6º, § 2º, inciso II",
+    "subitens": ["3.05", "7.02", "7.04", "7.05", "7.09", "7.10", "7.12", "7.16", "7.17", "7.19", "11.02", "17.05", "17.10"]
+  }
+}

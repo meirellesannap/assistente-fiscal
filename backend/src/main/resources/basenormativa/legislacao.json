@@ -1,0 +1,190 @@
+{
+  "versaoCatalogo": "1.0.0",
+  "observacao": "Catálogo inicial organizado pela equipe de desenvolvimento, apenas com atos cujo número, data e link oficial puderam ser identificados. O campo 'data' é a data do ato (que consta da ementa). Deve ser revisado e ampliado por especialista. Atos novos detectados pelo monitoramento entram na fila de revisão antes de serem incluídos aqui.",
+  "atos": [
+    {
+      "id": "CF-1988", "tipo": "Constituição Federal", "nome": "Constituição da República Federativa do Brasil", "numero": "1988",
+      "data": "1988-10-05", "orgao": "Assembleia Nacional Constituinte",
+      "assunto": "Competências tributárias; sistema tributário nacional (arts. 145 a 162), incluindo IBS e CBS após a EC 132/2023.",
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "vigenciaInicio": "1988-10-05", "situacao": "Em vigor", "tributos": ["CBS", "IBS", "IS", "ISS", "IRRF", "PIS", "COFINS", "CSLL"],
+      "assuntos": ["Reforma Tributária", "Sistema tributário"]
+    },
+    {
+      "id": "EC-132-2023", "tipo": "Emenda Constitucional", "nome": "Emenda Constitucional nº 132", "numero": "132/2023",
+      "data": "2023-12-20", "orgao": "Congresso Nacional",
+      "assunto": "Reforma Tributária do Consumo: institui IBS, CBS e Imposto Seletivo e define a transição (ADCT, arts. 125 a 133).",
+      "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+      "vigenciaInicio": "2023-12-21", "situacao": "Em vigor", "tributos": ["CBS", "IBS", "IS", "ISS", "ICMS", "PIS", "COFINS", "IPI"],
+      "assuntos": ["Reforma Tributária", "Transição"]
+    },
+    {
+      "id": "LC-214-2025", "tipo": "Lei Complementar", "nome": "Lei Complementar nº 214", "numero": "214/2025",
+      "data": "2025-01-16", "orgao": "Presidência da República",
+      "assunto": "Institui o IBS, a CBS e o Imposto Seletivo; regras de incidência, base de cálculo, alíquotas, regimes diferenciados e específicos, créditos e transição.",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+      "vigenciaInicio": "2025-01-16", "situacao": "Em vigor (com dispositivos de vigência escalonada)", "tributos": ["CBS", "IBS", "IS"],
+      "assuntos": ["Reforma Tributária", "CBS", "IBS", "Imposto Seletivo"]
+    },
+    {
+      "id": "LC-116-2003", "tipo": "Lei Complementar", "nome": "Lei Complementar nº 116", "numero": "116/2003",
+      "data": "2003-07-31", "orgao": "Presidência da República",
+      "assunto": "ISS: fato gerador, lista de serviços, local de incidência, responsabilidade, base de cálculo e alíquotas.",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm",
+      "vigenciaInicio": "2003-08-01", "vigenciaFim": "2032-12-31", "situacao": "Em vigor (ISS extinto a partir de 2033 pela EC 132/2023)", "tributos": ["ISS"],
+      "assuntos": ["ISS", "Serviços"]
+    },
+    {
+      "id": "LC-157-2016", "tipo": "Lei Complementar", "nome": "Lei Complementar nº 157", "numero": "157/2016",
+      "data": "2016-12-29", "orgao": "Presidência da República",
+      "assunto": "Altera a LC 116/2003: alíquota mínima de 2% (art. 8º-A) e novas hipóteses de local de incidência.",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp157.htm",
+      "vigenciaInicio": "2016-12-30", "situacao": "Em vigor (dispositivos questionados no STF — ADI 5835)", "tributos": ["ISS"],
+      "assuntos": ["ISS"]
+    },
+    {
+      "id": "LC-175-2020", "tipo": "Lei Complementar", "nome": "Lei Complementar nº 175", "numero": "175/2020",
+      "data": "2020-09-23", "orgao": "Presidência da República",
+      "assunto": "Padronização nacional da obrigação acessória do ISS para serviços cujo imposto é devido no domicílio do tomador.",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp175.htm",
+      "vigenciaInicio": "2020-09-24", "situacao": "Verificar situação (relacionada à ADI 5835)", "tributos": ["ISS"],
+      "assuntos": ["ISS"]
+    },
+    {
+      "id": "LC-123-2006", "tipo": "Lei Complementar", "nome": "Lei Complementar nº 123 (Estatuto da ME e EPP)", "numero": "123/2006",
+      "data": "2006-12-14", "orgao": "Presidência da República",
+      "assunto": "Simples Nacional: opção, anexos, alíquotas efetivas e retenção do ISS de optantes (art. 21, § 4º).",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm",
+      "vigenciaInicio": "2006-12-15", "situacao": "Em vigor", "tributos": ["Simples Nacional", "ISS", "CBS", "IBS"],
+      "assuntos": ["Simples Nacional"]
+    },
+    {
+      "id": "LEI-10833-2003", "tipo": "Lei Ordinária", "nome": "Lei nº 10.833", "numero": "10.833/2003",
+      "data": "2003-12-29", "orgao": "Presidência da República",
+      "assunto": "COFINS não cumulativa; retenção na fonte de CSLL, COFINS e PIS/Pasep sobre serviços (arts. 30 a 36).",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm",
+      "vigenciaInicio": "2003-12-30", "situacao": "Em vigor (PIS/COFINS extintos a partir de 2027 pela EC 132/2023)", "tributos": ["COFINS", "PIS", "CSLL"],
+      "assuntos": ["Retenções federais"]
+    },
+    {
+      "id": "LEI-13137-2015", "tipo": "Lei Ordinária", "nome": "Lei nº 13.137", "numero": "13.137/2015",
+      "data": "2015-06-19", "orgao": "Presidência da República",
+      "assunto": "Altera o § 3º do art. 31 da Lei 10.833/2003 (dispensa de retenção de valor igual ou inferior a R$ 10,00).",
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13137.htm",
+      "vigenciaInicio": "2015-06-22", "situacao": "Em vigor", "tributos": ["COFINS", "PIS", "CSLL"],
+      "assuntos": ["Retenções federais"]
+    },
+    {
+      "id": "LEI-9430-1996", "tipo": "Lei Ordinária", "nome": "Lei nº 9.430", "numero": "9.430/1996",
+      "data": "1996-12-27", "orgao": "Presidência da República",
+      "assunto": "Legislação tributária federal; dispensa de retenção de IR de valor igual ou inferior a R$ 10,00 (art. 67).",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm",
+      "vigenciaInicio": "1997-01-01", "situacao": "Em vigor", "tributos": ["IRRF", "IRPJ", "CSLL"],
+      "assuntos": ["Retenções federais"]
+    },
+    {
+      "id": "DEC-9580-2018", "tipo": "Decreto", "nome": "Decreto nº 9.580 (Regulamento do Imposto sobre a Renda — RIR/2018)", "numero": "9.580/2018",
+      "data": "2018-11-22", "orgao": "Presidência da República",
+      "assunto": "Regulamenta o imposto sobre a renda, incluindo a retenção na fonte sobre serviços prestados por pessoas jurídicas.",
+      "link": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9580.htm",
+      "vigenciaInicio": "2018-11-23", "situacao": "Em vigor", "tributos": ["IRRF"],
+      "assuntos": ["Retenções federais"]
+    },
+    {
+      "id": "LEI-8212-1991", "tipo": "Lei Ordinária", "nome": "Lei nº 8.212 (Lei Orgânica da Seguridade Social)", "numero": "8.212/1991",
+      "data": "1991-07-24", "orgao": "Presidência da República",
+      "assunto": "Custeio da seguridade social; retenção de 11% na cessão de mão de obra (art. 31).",
+      "link": "https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm",
+      "vigenciaInicio": "1991-07-25", "situacao": "Em vigor", "tributos": ["INSS"],
+      "assuntos": ["Retenções previdenciárias"]
+    },
+    {
+      "id": "IN-SRF-459-2004", "tipo": "Instrução Normativa", "nome": "Instrução Normativa SRF nº 459", "numero": "459/2004",
+      "data": "2004-10-17", "orgao": "Secretaria da Receita Federal",
+      "assunto": "Retenção de CSLL, COFINS e PIS/Pasep nos pagamentos entre pessoas jurídicas de direito privado.",
+      "link": "http://normas.receita.fazenda.gov.br/sijut2consulta/consulta.action",
+      "vigenciaInicio": "2004-10-18", "situacao": "Verificar no SIJUT", "tributos": ["COFINS", "PIS", "CSLL"],
+      "assuntos": ["Retenções federais"], "linkObservacao": "Abre a pesquisa oficial de normas da Receita Federal (SIJUT). Pesquise pelo número do ato."
+    },
+    {
+      "id": "IN-RFB-765-2007", "tipo": "Instrução Normativa", "nome": "Instrução Normativa RFB nº 765", "numero": "765/2007",
+      "data": "2007-08-02", "orgao": "Secretaria da Receita Federal do Brasil",
+      "assunto": "Dispensa de retenção do imposto de renda na fonte sobre pagamentos a optantes do Simples Nacional.",
+      "link": "http://normas.receita.fazenda.gov.br/sijut2consulta/consulta.action",
+      "vigenciaInicio": "2007-08-03", "situacao": "Verificar no SIJUT", "tributos": ["IRRF"],
+      "assuntos": ["Retenções federais", "Simples Nacional"], "linkObservacao": "Abre a pesquisa oficial de normas da Receita Federal (SIJUT). Pesquise pelo número do ato."
+    },
+    {
+      "id": "IN-RFB-2110-2022", "tipo": "Instrução Normativa", "nome": "Instrução Normativa RFB nº 2.110", "numero": "2.110/2022",
+      "data": "2022-10-17", "orgao": "Secretaria Especial da Receita Federal do Brasil",
+      "assunto": "Normas gerais de tributação previdenciária, incluindo a retenção na cessão de mão de obra e empreitada.",
+      "link": "http://normas.receita.fazenda.gov.br/sijut2consulta/consulta.action",
+      "vigenciaInicio": "2022-11-01", "situacao": "Verificar no SIJUT", "tributos": ["INSS"],
+      "assuntos": ["Retenções previdenciárias"], "linkObservacao": "Abre a pesquisa oficial de normas da Receita Federal (SIJUT). Pesquise pelo número do ato."
+    },
+    {
+      "id": "DOC-CALC-RTC-RR", "tipo": "Documentação técnica oficial", "nome": "Calculadora RTC — Regime Regular (código-fonte oficial)", "numero": "—",
+      "data": "2026-11-26", "orgao": "Receita Federal do Brasil / Serpro",
+      "assunto": "Motor oficial de cálculo da CBS, IBS e IS no regime regular; tabelas de CST, cClassTrib, NBS, NCM e fundamentações legais.",
+      "link": "https://github.com/ReceitaFederal/calculadora-rtc-regime-regular",
+      "vigenciaInicio": "2026-01-01", "situacao": "Versão incorporada: 1.7.3", "tributos": ["CBS", "IBS", "IS"],
+      "assuntos": ["Reforma Tributária", "Documentação técnica"]
+    },
+    {
+      "id": "DOC-CALC-RTC-SN", "tipo": "Documentação técnica oficial", "nome": "Calculadora RTC — Simples Nacional (código-fonte oficial)", "numero": "—",
+      "data": "2026-11-19", "orgao": "Receita Federal do Brasil / Serpro",
+      "assunto": "Motor oficial de cálculo da CBS e do IBS para optantes do Simples Nacional.",
+      "link": "https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional",
+      "vigenciaInicio": "2027-01-01", "situacao": "Versão incorporada: 1.0.2", "tributos": ["CBS", "IBS"],
+      "assuntos": ["Reforma Tributária", "Simples Nacional", "Documentação técnica"]
+    },
+    {
+      "id": "PORTAL-NFSE", "tipo": "Portal oficial", "nome": "Portal Nacional da NFS-e", "numero": "—",
+      "data": null, "orgao": "Receita Federal do Brasil / Comitê Gestor da NFS-e",
+      "assunto": "Documentação técnica, leiautes e notas técnicas da NFS-e de padrão nacional.",
+      "link": "https://www.gov.br/nfse/pt-br",
+      "vigenciaInicio": null, "situacao": "Portal", "tributos": ["ISS", "CBS", "IBS"],
+      "assuntos": ["NFS-e", "Documentação técnica"]
+    },
+    {
+      "id": "PORTAL-REFORMA", "tipo": "Portal oficial", "nome": "Reforma Tributária — Ministério da Fazenda", "numero": "—",
+      "data": null, "orgao": "Ministério da Fazenda",
+      "assunto": "Informações oficiais, perguntas e respostas e materiais sobre a Reforma Tributária do Consumo.",
+      "link": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria",
+      "vigenciaInicio": null, "situacao": "Portal", "tributos": ["CBS", "IBS", "IS"],
+      "assuntos": ["Reforma Tributária"]
+    },
+    {
+      "id": "PORTAL-SIJUT", "tipo": "Portal oficial", "nome": "Normas da Receita Federal (SIJUT)", "numero": "—",
+      "data": null, "orgao": "Receita Federal do Brasil",
+      "assunto": "Pesquisa oficial de instruções normativas, atos declaratórios, soluções de consulta e demais atos da Receita Federal.",
+      "link": "http://normas.receita.fazenda.gov.br/sijut2consulta/consulta.action",
+      "vigenciaInicio": null, "situacao": "Portal", "tributos": [],
+      "assuntos": ["Pesquisa de normas"]
+    },
+    {
+      "id": "PORTAL-PLANALTO", "tipo": "Portal oficial", "nome": "Portal da Legislação — Planalto", "numero": "—",
+      "data": null, "orgao": "Presidência da República",
+      "assunto": "Textos oficiais compilados de Constituição, emendas, leis complementares, leis e decretos federais.",
+      "link": "https://www4.planalto.gov.br/legislacao",
+      "vigenciaInicio": null, "situacao": "Portal", "tributos": [],
+      "assuntos": ["Pesquisa de normas"]
+    },
+    {
+      "id": "PORTAL-DOU", "tipo": "Portal oficial", "nome": "Diário Oficial da União", "numero": "—",
+      "data": null, "orgao": "Imprensa Nacional",
+      "assunto": "Publicação oficial de atos normativos federais.",
+      "link": "https://www.in.gov.br/",
+      "vigenciaInicio": null, "situacao": "Portal", "tributos": [],
+      "assuntos": ["Pesquisa de normas"]
+    },
+    {
+      "id": "PORTAL-CONFAZ", "tipo": "Portal oficial", "nome": "CONFAZ — Conselho Nacional de Política Fazendária", "numero": "—",
+      "data": null, "orgao": "Ministério da Fazenda",
+      "assunto": "Convênios, ajustes SINIEF, atos COTEPE e notas técnicas de documentos fiscais.",
+      "link": "https://www.confaz.fazenda.gov.br/",
+      "vigenciaInicio": null, "situacao": "Portal", "tributos": ["ICMS", "IBS"],
+      "assuntos": ["Documentação técnica"]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Imagem da aplicação (frontend + backend em um único JAR).
+# ATENÇÃO: arquivo não testado no ambiente de desenvolvimento (Docker indisponível). Ver docs/IMPLANTACAO.md.
+FROM node:22-alpine AS frontend
+WORKDIR /src/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build -- --outDir /src/static
+
+FROM maven:3-eclipse-temurin-25 AS backend
+WORKDIR /src/backend
+COPY backend/pom.xml ./
+RUN mvn -q -B dependency:go-offline
+COPY backend/src ./src
+COPY --from=frontend /src/static ./src/main/resources/static
+RUN mvn -q -B package -DskipTests
+
+FROM eclipse-temurin:25-jre
+RUN useradd --system --uid 10001 app && mkdir -p /dados && chown app /dados
+WORKDIR /opt/app
+COPY --from=backend /src/backend/target/assistente-fiscal.jar app.jar
+USER app
+ENV PORTA=8090 MONITORAMENTO_DIRETORIO=/dados
+EXPOSE 8090
+CMD ["java", "-jar", "app.jar"]

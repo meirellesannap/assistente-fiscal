@@ -1,0 +1,46 @@
+# Implantação com Docker Compose: dois motores oficiais + aplicação.
+# Uso (na raiz do projeto): docker compose -f implantacao/docker-compose.yml --env-file .env up -d --build
+# ATENÇÃO: não testado no ambiente de desenvolvimento (Docker indisponível). Ver docs/IMPLANTACAO.md.
+# Os motores NÃO publicam portas: só a aplicação os acessa, pela rede interna.
+services:
+  motor-regime-regular:
+    build: { context: .., dockerfile: implantacao/Dockerfile.motores }
+    image: assistente-fiscal/motores:local
+    environment: { MOTOR: rr, PORTA: "8080" }
+    restart: unless-stopped
+  motor-simples-nacional:
+    image: assistente-fiscal/motores:local
+    depends_on: [motor-regime-regular]
+    environment: { MOTOR: sn, PORTA: "8082" }
+    restart: unless-stopped
+  aplicacao:
+    build: { context: .., dockerfile: implantacao/Dockerfile.aplicacao }
+    depends_on: [motor-regime-regular, motor-simples-nacional]
+    environment:
+      MOTOR_REGIME_REGULAR_URL: http://motor-regime-regular:8080/api
+      MOTOR_SIMPLES_NACIONAL_URL: http://motor-simples-nacional:8082/api
+      # Banco oficial somente leitura, compartilhado a partir da imagem dos motores
+      BASE_OFICIAL_ARQUIVO: /base-oficial/calculadora-pro.db
+      CNPJ_PROVEDOR: ${CNPJ_PROVEDOR:-brasilapi}
+      CNPJ_MINHARECEITA_URL: ${CNPJ_MINHARECEITA_URL:-}
+      APP_USUARIO: ${APP_USUARIO:-}
+      APP_SENHA: ${APP_SENHA:-}
+      APP_ADMIN_TOKEN: ${APP_ADMIN_TOKEN:-}
+      APP_CORS_ORIGENS: ${APP_CORS_ORIGENS:-}
+    volumes:
+      - dados-tecnicos:/dados
+      - base-oficial:/base-oficial:ro
+    # Publicado apenas no próprio servidor; exponha à rede por um proxy reverso com HTTPS (docs/IMPLANTACAO.md)
+    ports: ["127.0.0.1:8090:8090"]
+    restart: unless-stopped
+  copia-base-oficial:
+    # Copia o banco oficial da imagem dos motores para um volume lido pela aplicação
+    image: assistente-fiscal/motores:local
+    depends_on: [motor-regime-regular]
+    user: root
+    command: ["sh", "-c", "cp /opt/rr/calculadora/db/calculadora-pro.db /base-oficial/ && chmod 444 /base-oficial/calculadora-pro.db"]
+    volumes: [base-oficial:/base-oficial]
+    restart: "no"
+volumes:
+  dados-tecnicos:
+  base-oficial:

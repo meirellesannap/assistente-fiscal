@@ -1,0 +1,17 @@
+{
+  "statusValidacao": "PENDENTE_VALIDACAO",
+  "fundamentacao": [
+    { "norma": "EC 132/2023", "dispositivo": "art. 2º, que inclui os arts. 125 a 133 no ADCT", "link": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
+    { "norma": "LC 214/2025", "dispositivo": "Disposições sobre a transição", "link": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+  ],
+  "observacao": "Cronograma resumido cadastrado pela equipe de desenvolvimento; requer validação de especialista. As alíquotas efetivas de cada ano dependem de atos posteriores (resoluções do Senado Federal e publicações oficiais).",
+  "etapas": [
+    { "periodo": "2026", "titulo": "Ano de teste", "cbs": "0,9%", "ibs": "0,1% (estadual)", "tributosAtuais": "PIS, COFINS, ICMS, ISS e IPI permanecem integralmente", "destaques": ["CBS e IBS destacados nos documentos fiscais em caráter de teste, com regras de compensação/dispensa de recolhimento previstas em lei", "Motores oficiais usam as alíquotas de referência cadastradas para 2026"] },
+    { "periodo": "2027–2028", "titulo": "CBS integral", "cbs": "Alíquota de referência (fixada em ato oficial)", "ibs": "0,05% estadual + 0,05% municipal", "tributosAtuais": "PIS e COFINS extintos; IPI reduzido a zero (exceto produtos da Zona Franca de Manaus); ICMS e ISS permanecem", "destaques": ["Início do Imposto Seletivo", "Nos motores oficiais, as alíquotas devem ser informadas (alíquotas nominais) e o cálculo é marcado como simulado"] },
+    { "periodo": "2029", "titulo": "Início da substituição do ICMS e do ISS", "cbs": "Alíquota de referência", "ibs": "Cresce na proporção da redução do ICMS/ISS", "tributosAtuais": "ICMS e ISS com alíquotas reduzidas a 90% das vigentes", "destaques": [] },
+    { "periodo": "2030", "titulo": "Transição", "cbs": "Alíquota de referência", "ibs": "Cresce na proporção", "tributosAtuais": "ICMS e ISS a 80%", "destaques": [] },
+    { "periodo": "2031", "titulo": "Transição", "cbs": "Alíquota de referência", "ibs": "Cresce na proporção", "tributosAtuais": "ICMS e ISS a 70%", "destaques": [] },
+    { "periodo": "2032", "titulo": "Transição", "cbs": "Alíquota de referência", "ibs": "Cresce na proporção", "tributosAtuais": "ICMS e ISS a 60%", "destaques": [] },
+    { "periodo": "2033 em diante", "titulo": "Modelo definitivo", "cbs": "Integral", "ibs": "Integral", "tributosAtuais": "ICMS e ISS extintos", "destaques": ["Tributação do consumo por CBS, IBS e Imposto Seletivo"] }
+  ]
+}

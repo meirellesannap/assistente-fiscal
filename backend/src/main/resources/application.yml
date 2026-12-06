@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: assistente-fiscal
+  threads:
+    virtual:
+      enabled: true
+  jackson:
+    default-property-inclusion: NON_NULL
+  # Nenhum banco de dados de consultas: a única fonte JDBC é a base oficial, aberta em modo somente leitura.
+  datasource:
+    url: jdbc:sqlite:file:${BASE_OFICIAL_ARQUIVO:../motores/calculadora-rtc-regime-regular/calculadora/db/calculadora-pro.db}?mode=ro&date_class=TEXT&date_string_format=yyyy-MM-dd
+    driver-class-name: org.sqlite.JDBC
+    # Somente leitura garantida por mode=ro na URL (o driver SQLite não aceita alterar o flag após conectar)
+    hikari:
+      maximum-pool-size: 4
+  sql:
+    init:
+      mode: never
+
+server:
+  port: ${PORTA:8090}
+  # Não expõe detalhes internos em mensagens de erro
+  error:
+    include-stacktrace: never
+    include-message: never
+  servlet:
+    session:
+      persistent: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    # Nunca registrar corpo de requisições: dados de notas fiscais não vão para os logs
+    org.springframework.web: WARN
+    org.springframework.web.client: WARN
+    org.apache.coyote: WARN
+
+app:
+  motores:
+    regime-regular:
+      url: ${MOTOR_REGIME_REGULAR_URL:http://localhost:8080/api}
+    simples-nacional:
+      url: ${MOTOR_SIMPLES_NACIONAL_URL:http://localhost:8082/api}
+    timeout-segundos: ${MOTOR_TIMEOUT_SEGUNDOS:20}
+  cnpj:
+    # brasilapi | minhareceita | desabilitado
+    provedor: ${CNPJ_PROVEDOR:brasilapi}
+    timeout-segundos: ${CNPJ_TIMEOUT_SEGUNDOS:10}
+    brasilapi-url: ${CNPJ_BRASILAPI_URL:https://brasilapi.com.br/api/cnpj/v1}
+    minhareceita-url: ${CNPJ_MINHARECEITA_URL:https://minhareceita.org}
+  seguranca:
+    # Controle de acesso opcional. Vazio = sem senha (use somente atrás de rede/SSO corporativo).
+    usuario: ${APP_USUARIO:}
+    senha: ${APP_SENHA:}
+    # Token exigido para ações de revisão técnica no monitoramento (cabeçalho X-Admin-Token).
+    admin-token: ${APP_ADMIN_TOKEN:}
+    cors-origens: ${APP_CORS_ORIGENS:}
+  monitoramento:
+    habilitado: ${MONITORAMENTO_HABILITADO:true}
+    # Diretório de dados técnicos (snapshots de fontes públicas e fila de revisão). Nenhum dado fiscal de usuário.
+    diretorio: ${MONITORAMENTO_DIRETORIO:./dados-tecnicos}
+    cron: ${MONITORAMENTO_CRON:0 0 6 * * *}
+    timeout-segundos: ${MONITORAMENTO_TIMEOUT_SEGUNDOS:30}

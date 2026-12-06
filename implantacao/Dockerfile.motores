@@ -1,0 +1,23 @@
+# Imagem das calculadoras oficiais da Receita Federal (uma imagem, dois serviços).
+# Compila os repositórios oficiais nas versões fixadas em motores/versoes.env e gera o banco oficial.
+# ATENÇÃO: arquivo não testado no ambiente de desenvolvimento (Docker indisponível). Ver docs/IMPLANTACAO.md.
+FROM eclipse-temurin:25-jdk AS construcao
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY motores/versoes.env scripts/preparar-motores.sh ./
+RUN mkdir -p motores scripts && mv versoes.env motores/ && mv preparar-motores.sh scripts/ \
+    && bash scripts/preparar-motores.sh
+
+FROM eclipse-temurin:25-jre
+RUN useradd --system --uid 10001 motor
+WORKDIR /opt
+COPY --from=construcao /src/motores/calculadora-rtc-regime-regular/target/api-regime-geral.jar rr/app.jar
+COPY --from=construcao /src/motores/calculadora-rtc-regime-regular/calculadora rr/calculadora
+COPY --from=construcao /src/motores/calculadora-rtc-regime-regular/LICENSE rr/LICENSE
+COPY --from=construcao /src/motores/calculadora-rtc-simples-nacional/target/api-simples-nacional.jar sn/app.jar
+COPY --from=construcao /src/motores/calculadora-rtc-simples-nacional/calculadora sn/calculadora
+COPY --from=construcao /src/motores/calculadora-rtc-simples-nacional/LICENSE sn/LICENSE
+USER motor
+# O serviço escolhe o motor pela variável MOTOR (rr ou sn)
+ENV MOTOR=rr
+CMD ["sh", "-c", "cd /opt/$MOTOR && exec java -Dspring.profiles.active=offline -Dserver.port=${PORTA:-8080} -jar app.jar"]
