@@ -12,7 +12,7 @@ motores/calculadora-rtc-simples-nacional/
 
 # Compilação
 backend/target/
-backend/src/main/resources/static/
+# A interface compilada (backend/src/main/resources/static) É versionada, para o servidor não precisar de Node.js.
 frontend/node_modules/
 frontend/dist/
 *.log

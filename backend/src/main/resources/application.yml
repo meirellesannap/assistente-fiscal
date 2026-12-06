@@ -57,6 +57,10 @@ app:
     timeout-segundos: ${CNPJ_TIMEOUT_SEGUNDOS:10}
     brasilapi-url: ${CNPJ_BRASILAPI_URL:https://brasilapi.com.br/api/cnpj/v1}
     minhareceita-url: ${CNPJ_MINHARECEITA_URL:https://minhareceita.org}
+  limite:
+    # Requisições à API por IP por minuto (0 = sem limite) e envios de conferência/simulação por minuto
+    por-minuto: ${LIMITE_REQUISICOES_POR_MINUTO:120}
+    calculos-por-minuto: ${LIMITE_CALCULOS_POR_MINUTO:30}
   seguranca:
     # Controle de acesso opcional. Vazio = sem senha (use somente atrás de rede/SSO corporativo).
     usuario: ${APP_USUARIO:}
