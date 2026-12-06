@@ -30,11 +30,12 @@ export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
 echo "==> 2/6 Baixando o projeto"
 id "$USUARIO" >/dev/null 2>&1 || useradd --system --create-home --home-dir /home/$USUARIO --shell /usr/sbin/nologin "$USUARIO"
 if [ -d "$DESTINO/.git" ]; then
-  git -C "$DESTINO" pull --quiet
+  como git -C "$DESTINO" pull --quiet --ff-only
 else
   git clone --quiet "$REPO" "$DESTINO"
+  chown -R "$USUARIO:" "$DESTINO"
 fi
-mkdir -p "$DADOS" && chown -R "$USUARIO:" "$DESTINO" "$DADOS"
+mkdir -p "$DADOS" && chown -R "$USUARIO:" "$DADOS"
 como() { runuser -u "$USUARIO" -- env JAVA_HOME="$JAVA_HOME" HOME=/home/$USUARIO "$@"; }
 
 echo "==> 3/6 Preparando as calculadoras oficiais da Receita Federal (alguns minutos)"
