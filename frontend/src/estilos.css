@@ -196,7 +196,7 @@ table.conferencia th:nth-child(6) { width: 16%; }
 table.conferencia th:nth-child(7) { width: 10%; }
 table.conferencia th:nth-child(8) { width: 9%; }
 table.conferencia td { overflow-wrap: anywhere; }
-table.conferencia .selo { white-space: normal; }
+table.conferencia .selo { white-space: normal; overflow-wrap: normal; word-break: keep-all; }
 .td-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .explicacao { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); padding: 0.4rem 0; }
