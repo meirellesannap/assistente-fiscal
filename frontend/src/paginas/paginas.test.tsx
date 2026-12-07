@@ -339,3 +339,28 @@ describe('natureza do rendimento', () => {
     expect(screen.queryByText('Natureza sem retenção')).not.toBeInTheDocument();
   });
 });
+
+describe('importação do XML na conferência', () => {
+  it('preenche o formulário e abre as etapas', async () => {
+    const u = userEvent.setup();
+    simularApi({ '/api/status': { resposta: STATUS }, '/api/consulta/ufs': { resposta: [{ codigo: 41, nome: 'Paraná', sigla: 'PR' }] } });
+    abrir('/conferencia');
+    const xml = `<NFSe xmlns="http://www.sped.fazenda.gov.br/nfse"><infNFSe><nNFSe>77</nNFSe><emit><CNPJ>11222333000181</CNPJ><xNome>FORNECEDOR FICTICIO LTDA</xNome></emit>
+      <DPS><infDPS><dhEmi>2026-11-10T10:00:00-03:00</dhEmi><prest><CNPJ>11222333000181</CNPJ><regTrib><opSimpNac>3</opSimpNac></regTrib></prest>
+      <serv><cServ><cTribNac>170101</cTribNac></cServ></serv><valores><vServPrest><vServ>2500.00</vServ></vServPrest></valores></infDPS></DPS></infNFSe></NFSe>`;
+    await u.upload(screen.getByLabelText('Arquivo XML da NFS-e'), new File([xml], 'nota.xml', { type: 'text/xml' }));
+    expect(await screen.findByText(/XML “nota.xml” importado/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/CNPJ do fornecedor/)).toHaveValue('11.222.333/0001-81');
+    expect(screen.getByLabelText(/Valor bruto/)).toHaveValue('2.500,00');
+    expect(screen.getByLabelText(/Código do serviço/)).toHaveValue('17.01');
+    expect(screen.getByText('Dados da nota')).toBeInTheDocument();
+  });
+
+  it('avisa quando o XML não é do padrão nacional', async () => {
+    const u = userEvent.setup();
+    simularApi({ '/api/status': { resposta: STATUS } });
+    abrir('/conferencia');
+    await u.upload(screen.getByLabelText('Arquivo XML da NFS-e'), new File(['<CompNfse/>'], 'abrasf.xml', { type: 'text/xml' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(/padrão nacional/);
+  });
+});

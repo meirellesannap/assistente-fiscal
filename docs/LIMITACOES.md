@@ -20,6 +20,10 @@ Esta lista é parte da entrega: o que a ferramenta **não** faz, ou faz com ress
   equipe, pendente de validação: a natureza correta depende do serviço efetivamente contratado. Naturezas sem
   alíquota de IRRF cadastrada geram "Atenção" na conferência.
 
+- A importação do XML lê só a NFS-e do **padrão nacional** (leiaute 1.01, gov.br/nfse). XML no padrão próprio da
+  prefeitura (ABRASF e outros) é recusado com aviso. A leitura é feita no navegador; a assinatura digital não é
+  verificada. PIS/COFINS só são preenchidos como retidos quando `tpRetPisCofins` indica retenção.
+
 ## Motores oficiais
 
 | Limitação | Alternativa |

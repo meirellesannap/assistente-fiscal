@@ -8,7 +8,9 @@ import {
   Mensagem,
   Opcoes,
   SeletorMunicipio,
+  useUfs,
 } from '../../componentes/Comuns';
+import { lerNfseXml } from './importarXml';
 import {
   cnpjValido,
   dataHora,
@@ -91,6 +93,10 @@ export default function Conferencia() {
   const [resultado, setResultado] = useState<ResultadoConferencia | null>(null);
   const [etapa, setEtapa] = useState(1);
   const topoResultado = useRef<HTMLDivElement>(null);
+  const arquivoXml = useRef<HTMLInputElement>(null);
+  const ufs = useUfs();
+  const [importacao, setImportacao] = useState<{ nome: string; avisos: string[] } | null>(null);
+  const [erroXml, setErroXml] = useState('');
 
   const set = <K extends keyof Formulario>(k: K, v: Formulario[K]) => {
     setF((a) => ({ ...a, [k]: v }));
@@ -212,7 +218,31 @@ export default function Conferencia() {
     }
   }
 
+  async function importarXml(arquivo?: File) {
+    setErroXml('');
+    setImportacao(null);
+    if (!arquivo) return;
+    if (arquivo.size > 2_000_000) {
+      setErroXml('Arquivo grande demais para uma NFS-e (limite de 2 MB).');
+      return;
+    }
+    try {
+      const { campos, avisos } = lerNfseXml(await arquivo.text(), ufs);
+      setF({ ...FORMULARIO_VAZIO, ...campos });
+      setErros({});
+      setCadastro(null);
+      setResultado(null);
+      setErroEnvio(null);
+      setEtapa(campos.nbs || campos.cst ? 4 : 3);
+      setImportacao({ nome: arquivo.name, avisos });
+    } catch (e) {
+      setErroXml(e instanceof Error ? e.message : 'Não foi possível ler o arquivo.');
+    }
+  }
+
   function novaConferencia() {
+    setImportacao(null);
+    setErroXml('');
     setF(FORMULARIO_VAZIO);
     setErros({});
     setCadastro(null);
@@ -240,6 +270,40 @@ export default function Conferencia() {
         Confira uma nota fiscal de serviço (NFS-e). Preencha as etapas: os campos seguintes aparecem conforme as
         informações da operação. Os dados são usados somente nesta conferência e não ficam gravados.
       </Cabecalho>
+
+      <div className="bloco importar-xml">
+        <div>
+          <strong>Tem o XML da nota?</strong>{' '}
+          <span className="texto-suave">Importe e os campos são preenchidos. O arquivo é lido no seu navegador e não é enviado.</span>
+        </div>
+        <button type="button" className="escuro" onClick={() => arquivoXml.current?.click()}>
+          Importar XML da NFS-e
+        </button>
+        <input
+          ref={arquivoXml}
+          type="file"
+          accept=".xml,text/xml,application/xml"
+          hidden
+          aria-label="Arquivo XML da NFS-e"
+          onChange={(e) => {
+            importarXml(e.target.files?.[0]);
+            e.target.value = '';
+          }}
+        />
+      </div>
+      {erroXml && <Mensagem tipo="erro">{erroXml}</Mensagem>}
+      {importacao && (
+        <Mensagem tipo="ok">
+          <strong>XML “{importacao.nome}” importado.</strong> Confira os campos e escolha a natureza do rendimento na etapa 3.
+          {importacao.avisos.length > 0 && (
+            <ul>
+              {importacao.avisos.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          )}
+        </Mensagem>
+      )}
 
       {/* ---------------- Etapa 1: Fornecedor ---------------- */}
       <section className="bloco" id="etapa-1">
@@ -273,6 +337,8 @@ export default function Conferencia() {
               <span className="etiqueta" title={cadastro?.dados?.baseRegimeApurado ?? undefined}>
                 conforme a fonte cadastral
               </span>
+            ) : f.regimeOrigem === 'XML' ? (
+              <span className="etiqueta nao-confirmado">conforme o XML da nota — não confirmado no cadastro</span>
             ) : f.regime && f.regime !== 'NAO_INFORMADO' ? (
               <span className="etiqueta nao-confirmado">informado manualmente — não confirmado</span>
             ) : null}

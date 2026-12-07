@@ -18,7 +18,7 @@ export interface Formulario {
   cnpj: string;
   razaoSocial: string;
   regime: Regime | '';
-  regimeOrigem: 'CONSULTA' | 'MANUAL' | '';
+  regimeOrigem: 'CONSULTA' | 'MANUAL' | 'XML' | '';
   consultarCadastro: boolean;
 
   numero: string;

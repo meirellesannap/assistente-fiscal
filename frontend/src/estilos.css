@@ -303,3 +303,6 @@ details ul {
 .site-oficial span { font-size: 0.82rem; color: #5f6368; }
 .site-oficial:hover { border-color: var(--verde); }
 .site-oficial.desativado { opacity: 0.5; pointer-events: none; }
+
+/* Importar XML da NFS-e */
+.importar-xml { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 0.9rem; padding-bottom: 0.9rem; }
