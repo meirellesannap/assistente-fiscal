@@ -50,8 +50,8 @@ export interface Formulario {
   tomadorPj: Resposta | '';
   ufTomador: string;
   municipioTomador: string;
-  naturezaIrrf: string;
-  sujeitoCsrf: Resposta | '';
+  /** Código da natureza do rendimento (EFD-Reinf), ou NAO_SUJEITO / NAO_SEI. */
+  naturezaRendimento: string;
   cessaoMaoDeObra: Resposta | '';
   aliquotaIssMunicipal: string;
 
@@ -111,8 +111,7 @@ export const FORMULARIO_VAZIO: Formulario = {
   tomadorPj: 'SIM',
   ufTomador: '',
   municipioTomador: '',
-  naturezaIrrf: '',
-  sujeitoCsrf: '',
+  naturezaRendimento: '',
   cessaoMaoDeObra: '',
   aliquotaIssMunicipal: '',
   nbs: '',
@@ -275,8 +274,7 @@ export function montarRequisicao(f: Formulario) {
       municipio: inteiro(f.municipioTomador),
     },
     retencoes: {
-      naturezaIrrf: f.naturezaIrrf || undefined,
-      sujeitoCsrf: f.sujeitoCsrf || undefined,
+      ...retencoesDaNatureza(f.naturezaRendimento),
       cessaoMaoDeObra: f.cessaoMaoDeObra || undefined,
       aliquotaIssMunicipal: pct(f.aliquotaIssMunicipal),
     },
@@ -322,4 +320,16 @@ export function campoDoBackend(campo: string): keyof Formulario | undefined {
   };
   if (mapa[fim]) return mapa[fim];
   return fim in FORMULARIO_VAZIO ? (fim as keyof Formulario) : undefined;
+}
+
+/** A natureza do rendimento define sozinha o IRRF e a CSRF; "não sujeito" e "não sei" valem para os dois. */
+export function retencoesDaNatureza(natureza: string): {
+  naturezaRendimento?: string;
+  naturezaIrrf?: string;
+  sujeitoCsrf?: Resposta;
+} {
+  if (/^\d{5}$/.test(natureza)) return { naturezaRendimento: natureza };
+  if (natureza === 'NAO_SUJEITO') return { naturezaIrrf: 'NAO_SUJEITO', sujeitoCsrf: 'NAO' };
+  if (natureza === 'NAO_SEI') return { naturezaIrrf: 'NAO_SEI', sujeitoCsrf: 'NAO_SEI' };
+  return {};
 }

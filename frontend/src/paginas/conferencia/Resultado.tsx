@@ -20,10 +20,14 @@ export default function ResultadoView({
   aoNovaConferencia: () => void;
 }) {
   const [filtro, setFiltro] = useState<StatusItem | ''>('');
+  const [mostrarOk, setMostrarOk] = useState(false);
   const r = resultado;
   const p = r.resumo.porStatus;
   const tom = p.DIVERGENTE > 0 ? 'erro' : p.ATENCAO + p.INFORMACAO_INSUFICIENTE + p.NAO_SUPORTADO_PELO_MOTOR > 0 ? 'atencao' : 'ok';
-  const itens = filtro ? r.itens.filter((i) => i.status === filtro) : r.itens;
+  const ehOk = (i: ItemConferencia) => i.status === 'CORRETO' || i.status === 'NAO_APLICAVEL';
+  const qtdOk = r.itens.filter(ehOk).length;
+  // Sem filtro, os itens corretos ficam recolhidos para a tabela mostrar primeiro o que pede atenção.
+  const itens = filtro ? r.itens.filter((i) => i.status === filtro) : mostrarOk ? r.itens : r.itens.filter((i) => !ehOk(i));
   const grupos = [...new Set(itens.map((i) => i.grupo))];
 
   return (
@@ -94,17 +98,13 @@ export default function ResultadoView({
                 <th>Na nota</th>
                 <th>Esperado</th>
                 <th>Resultado</th>
-                <th>Divergência</th>
-                <th>Fundamentação</th>
-                <th>Fonte</th>
-                <th>Vigência</th>
               </tr>
             </thead>
             <tbody>
               {grupos.map((g) => (
                 <Fragment key={g}>
                   <tr className="grupo">
-                    <td colSpan={8}>{g}</td>
+                    <td colSpan={4}>{g}</td>
                   </tr>
                   {itens
                     .filter((i) => i.grupo === g)
@@ -115,14 +115,19 @@ export default function ResultadoView({
               ))}
               {itens.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="texto-suave">
-                    Nenhum item com este resultado.
+                  <td colSpan={4} className="texto-suave">
+                    {filtro ? 'Nenhum item com este resultado.' : 'Nenhum item pede atenção.'}
                   </td>
                 </tr>
               )}
             </tbody>
           </table>
         </div>
+        {!filtro && qtdOk > 0 && (
+          <button type="button" className="link-botao" onClick={() => setMostrarOk(!mostrarOk)} aria-expanded={mostrarOk}>
+            {mostrarOk ? `Ocultar itens corretos ou não aplicáveis (${qtdOk})` : `Mostrar itens corretos ou não aplicáveis (${qtdOk})`}
+          </button>
+        )}
       </div>
 
       {r.calculoReforma && <BlocoCalculo calculo={r.calculoReforma} />}
@@ -159,27 +164,12 @@ function LinhaItem({ item }: { item: ItemConferencia }) {
         <td>{item.tratamentoEsperado ?? '—'}</td>
         <td>
           <SeloStatus status={item.status} />
+          {item.divergencia && <div className="texto-suave divergencia">{item.divergencia}</div>}
         </td>
-        <td>{item.divergencia ?? '—'}</td>
-        <td>
-          <ListaFundamentacao itens={item.fundamentacao} />
-        </td>
-        <td>
-          {!item.fonte ? (
-            '—'
-          ) : item.fonte.url ? (
-            <a href={item.fonte.url} target="_blank" rel="noopener noreferrer">
-              {item.fonte.nome}
-            </a>
-          ) : (
-            item.fonte.nome
-          )}
-        </td>
-        <td>{item.vigencia ?? '—'}</td>
       </tr>
       {aberto && (
         <tr className="detalhe">
-          <td colSpan={8}>
+          <td colSpan={4}>
             <dl className="explicacao">
               <div>
                 <dt>Regra</dt>
@@ -207,6 +197,20 @@ function LinhaItem({ item }: { item: ItemConferencia }) {
                 <dt>Vigência</dt>
                 <dd>{item.vigencia ?? '—'}</dd>
               </div>
+              {item.fonte && (
+                <div>
+                  <dt>Fonte</dt>
+                  <dd>
+                    {item.fonte.url ? (
+                      <a href={item.fonte.url} target="_blank" rel="noopener noreferrer">
+                        {item.fonte.nome}
+                      </a>
+                    ) : (
+                      item.fonte.nome
+                    )}
+                  </dd>
+                </div>
+              )}
             </dl>
             {item.informacoesFaltantes.length > 0 && (
               <Mensagem tipo="info">Faltou: {item.informacoesFaltantes.join('; ')}</Mensagem>

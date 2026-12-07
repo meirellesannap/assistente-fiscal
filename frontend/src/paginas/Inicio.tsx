@@ -9,7 +9,7 @@ const CARTOES = [
   {
     caminho: '/consulta',
     titulo: 'Consulta tributária',
-    texto: 'Pesquise CNPJ, código de serviço, NBS, NCM, CST, cClassTrib, alíquotas e municípios.',
+    texto: 'Pesquise CNPJ, código de serviço, natureza do rendimento e as retenções previstas em lei.',
   },
   {
     caminho: '/reforma',
@@ -18,18 +18,8 @@ const CARTOES = [
   },
   {
     caminho: '/legislacao',
-    titulo: 'Legislação e fundamentos',
-    texto: 'Leis, decretos, instruções normativas e fundamentações legais com link para a fonte oficial.',
-  },
-  {
-    caminho: '/atualizacoes',
-    titulo: 'Atualizações tributárias',
-    texto: 'Mudanças detectadas nas fontes oficiais e situação de validação das regras.',
-  },
-  {
-    caminho: '/sobre',
-    titulo: 'Sobre a ferramenta',
-    texto: 'Como funciona, versões dos motores, política de privacidade e aviso de uso.',
+    titulo: 'Legislação e pesquisa',
+    texto: 'Pesquise direto nos sites oficiais ou nas normas que a ferramenta usa.',
   },
 ];
 

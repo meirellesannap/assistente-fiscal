@@ -68,8 +68,17 @@ public record ConferenciaRequest(@NotNull(message = "Informe os dados do fornece
     public record Tomador(Boolean pessoaJuridica, Integer municipio) {
     }
 
+    /**
+     * @param naturezaRendimento código da natureza do rendimento da EFD-Reinf (Tabela 01, grupo 15). Quando informado,
+     *        define a sujeição ao IRRF e à CSRF que não tenham sido informadas diretamente.
+     */
     public record Retencoes(NaturezaIrrf naturezaIrrf, Resposta sujeitoCsrf, Resposta cessaoMaoDeObra,
-            @DecimalMin(value = "0", message = "Alíquota inválida") @DecimalMax(value = "100", message = "Alíquota inválida") BigDecimal aliquotaIssMunicipal) {
+            @DecimalMin(value = "0", message = "Alíquota inválida") @DecimalMax(value = "100", message = "Alíquota inválida") BigDecimal aliquotaIssMunicipal,
+            @Pattern(regexp = "^(\\d{5})?$", message = "A natureza do rendimento tem 5 dígitos") String naturezaRendimento) {
+
+        public Retencoes(NaturezaIrrf naturezaIrrf, Resposta sujeitoCsrf, Resposta cessaoMaoDeObra, BigDecimal aliquotaIssMunicipal) {
+            this(naturezaIrrf, sujeitoCsrf, cessaoMaoDeObra, aliquotaIssMunicipal, null);
+        }
     }
 
     public record Reforma(@Pattern(regexp = "^[0-9.]{0,12}$", message = "NBS inválida") String nbs,

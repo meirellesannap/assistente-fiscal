@@ -40,9 +40,12 @@ public class ConsultaController {
     private final CatalogoRegras regras;
     private final TabelaLocalIss localIss;
     private final CnaeService cnae;
+    private final br.assistentefiscal.basenormativa.CatalogoNaturezasRendimento naturezas;
 
     public ConsultaController(MotoresService motores, BaseOficialRepository base, CnpjService cnpj,
-            CatalogoLegislacao legislacao, CatalogoRegras regras, TabelaLocalIss localIss, CnaeService cnae) {
+            CatalogoLegislacao legislacao, CatalogoRegras regras, TabelaLocalIss localIss, CnaeService cnae,
+            br.assistentefiscal.basenormativa.CatalogoNaturezasRendimento naturezas) {
+        this.naturezas = naturezas;
         this.motores = motores;
         this.base = base;
         this.cnpj = cnpj;
@@ -120,12 +123,69 @@ public class ConsultaController {
             }
         }, () -> dados.put("localIncidenciaIss", Map.of("regra", "Regra geral — LC 116/2003, art. 3º, caput", "local",
                 "estabelecimento do prestador (ou, na falta, seu domicílio)", "questionado", false)));
-        dados.put("tomadorResponsavelPelaLc116", localIss.tomadorResponsavel(s.codigo()));
+        boolean issTomador = localIss.tomadorResponsavel(s.codigo());
+        dados.put("tomadorResponsavelPelaLc116", issTomador);
+        var retencoes = new LinkedHashMap<String, Object>();
+        retencoes.put("iss", issTomador
+                ? "Retido pelo tomador pessoa jurídica (LC 116/2003, art. 6º, § 2º, II)"
+                : "Sem retenção obrigatória pela LC 116/2003; a lei do município pode prever retenção");
+        retencoes.put("naturezas", naturezas.sugestoes(s.codigo()).stream().map(nt -> resumoNatureza(nt, d)).toList());
+        naturezas.observacaoServico(s.codigo()).ifPresent(o -> retencoes.put("observacaoNatureza", o));
+        retencoes.put("inss", "11% se o serviço for prestado mediante cessão de mão de obra ou empreitada (Lei 8.212/1991, art. 31)");
+        retencoes.put("simples", "Prestador optante do Simples Nacional: sem retenção de IRRF e de CSLL/COFINS/PIS");
+        dados.put("retencoes", retencoes);
         avisos.add("O local de incidência e a responsabilidade do tomador acima foram cadastrados pela equipe e aguardam "
                 + "validação técnica. A legislação do município também pode prever retenção em outras hipóteses.");
         return new RespostaConsulta("NORMATIVA", dados,
                 List.of(fonteBase(), new Fonte("LC 116/2003", "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm", null, true)),
                 d.toString(), avisos);
+    }
+
+    /** Natureza do rendimento com os tributos retidos (Tabela 01 da EFD-Reinf) e as alíquotas cadastradas. */
+    Map<String, Object> resumoNatureza(br.assistentefiscal.basenormativa.CatalogoNaturezasRendimento.Natureza nt, LocalDate d) {
+        var m = new LinkedHashMap<String, Object>();
+        m.put("codigo", nt.codigo());
+        m.put("descricao", nt.descricao());
+        if (nt.observacao() != null) {
+            m.put("observacao", nt.observacao());
+        }
+        var csrf = regras.get("CSRF-SUJEICAO").aliquotas();
+        boolean posExtincao = !d.isBefore(LocalDate.of(2027, 1, 1));
+        var lista = new ArrayList<Map<String, String>>();
+        for (String t : nt.tributos()) {
+            String aliquota = switch (t) {
+                case "IR" -> nt.categoriaIrrf() == null ? "alíquota não cadastrada"
+                        : pctBr(regras.get(switch (nt.categoriaIrrf()) {
+                            case "PROFISSIONAL" -> "IRRF-PROFISSIONAL";
+                            case "LIMPEZA_MAO_DE_OBRA" -> "IRRF-LIMPEZA-MAO-DE-OBRA";
+                            default -> "IRRF-COMISSOES";
+                        }).aliquota());
+                case "CSLL" -> pctBr(csrf.get("csll"));
+                case "COFINS" -> posExtincao ? "extinta a partir de 01/01/2027" : pctBr(csrf.get("cofins"));
+                case "PIS/Pasep" -> posExtincao ? "extinto a partir de 01/01/2027" : pctBr(csrf.get("pis"));
+                default -> "";
+            };
+            lista.add(Map.of("tributo", t.equals("IR") ? "IRRF" : t, "aliquota", aliquota));
+        }
+        m.put("retencoes", lista);
+        return m;
+    }
+
+    private static String pctBr(java.math.BigDecimal v) {
+        return v.stripTrailingZeros().toPlainString().replace('.', ',') + "%";
+    }
+
+    @GetMapping("/consulta/naturezas-rendimento")
+    public RespostaConsulta naturezasRendimento(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate data) {
+        var d = hoje(data);
+        var dados = new LinkedHashMap<String, Object>();
+        dados.put("naturezas", naturezas.listar().stream().map(nt -> resumoNatureza(nt, d)).toList());
+        dados.put("servicos", base.listarServicos(d).stream().filter(sv -> !naturezas.sugestoes(sv.codigo()).isEmpty())
+                .collect(java.util.stream.Collectors.toMap(sv -> sv.codigo(),
+                        sv -> naturezas.sugestoes(sv.codigo()).stream().map(nt -> nt.codigo()).toList(), (a, b) -> a,
+                        LinkedHashMap::new)));
+        return new RespostaConsulta("NORMATIVA", dados, List.of(naturezas.fonte()), d.toString(),
+                List.of(naturezas.observacao()));
     }
 
     static String normalizarSubitem(String codigo) {

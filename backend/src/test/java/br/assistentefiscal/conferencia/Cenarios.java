@@ -48,6 +48,16 @@ final class Cenarios {
                 cad, tomadorPj);
     }
 
+    /** Contexto em que só a natureza do rendimento (EFD-Reinf) foi informada. */
+    static Contexto contextoNatureza(Regime regime, ConferenciaRequest.Nota nota, String naturezaRendimento) {
+        var req = new ConferenciaRequest(new ConferenciaRequest.Fornecedor(CNPJ_FICTICIO, null, regime, false), nota,
+                new ConferenciaRequest.Tomador(true, null),
+                new ConferenciaRequest.Retencoes(null, null, null, null, naturezaRendimento), null);
+        var cad = new CnpjService.ResultadoConsulta(CNPJ_FICTICIO, "11.222.333/0001-81",
+                CnpjService.Situacao.CONSULTA_DESABILITADA, "", null, OffsetDateTime.now(), null);
+        return new Contexto(req, nota.dataReferencia(), regime, "MANUAL", cad, true);
+    }
+
     static Contexto contexto(Regime regime, ConferenciaRequest.Nota nota) {
         return contexto(regime, nota, NaturezaIrrf.PROFISSIONAL, Resposta.SIM, null, true);
     }

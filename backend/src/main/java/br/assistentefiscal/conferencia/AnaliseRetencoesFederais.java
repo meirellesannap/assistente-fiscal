@@ -10,9 +10,12 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Component;
 
+import br.assistentefiscal.basenormativa.CatalogoNaturezasRendimento;
+import br.assistentefiscal.basenormativa.CatalogoNaturezasRendimento.Natureza;
 import br.assistentefiscal.basenormativa.CatalogoRegras;
 import br.assistentefiscal.basenormativa.Regra;
 import br.assistentefiscal.conferencia.ConferenciaRequest.NaturezaIrrf;
@@ -28,9 +31,44 @@ public class AnaliseRetencoesFederais {
     static final LocalDate EXTINCAO_PIS_COFINS = LocalDate.of(2027, 1, 1);
 
     private final CatalogoRegras regras;
+    private final CatalogoNaturezasRendimento naturezas;
 
-    public AnaliseRetencoesFederais(CatalogoRegras regras) {
+    @org.springframework.beans.factory.annotation.Autowired
+    public AnaliseRetencoesFederais(CatalogoRegras regras, CatalogoNaturezasRendimento naturezas) {
         this.regras = regras;
+        this.naturezas = naturezas;
+    }
+
+    AnaliseRetencoesFederais(CatalogoRegras regras) {
+        this(regras, null);
+    }
+
+    private Optional<Natureza> naturezaRendimento(Contexto ctx) {
+        return naturezas == null ? Optional.empty() : naturezas.buscar(ctx.retencoes().naturezaRendimento());
+    }
+
+    /** Natureza para o IRRF: a informada; senão, a deduzida da natureza do rendimento (Tabela 01 da EFD-Reinf). */
+    NaturezaIrrf naturezaIrrf(Contexto ctx) {
+        var informada = ctx.retencoes().naturezaIrrf();
+        if (informada != null) {
+            return informada;
+        }
+        return naturezaRendimento(ctx).map(nat -> !nat.retem("IR") ? NaturezaIrrf.NAO_SUJEITO
+                : nat.categoriaIrrf() == null ? NaturezaIrrf.NAO_SEI : NaturezaIrrf.valueOf(nat.categoriaIrrf())).orElse(null);
+    }
+
+    /** Sujeição à CSRF: a informada; senão, a da natureza do rendimento (retém CSLL na Tabela 01). */
+    Resposta sujeitoCsrf(Contexto ctx) {
+        var informada = ctx.retencoes().sujeitoCsrf();
+        if (informada != null) {
+            return informada;
+        }
+        return naturezaRendimento(ctx).map(nat -> nat.retem("CSLL") ? Resposta.SIM : Resposta.NAO).orElse(null);
+    }
+
+    private String textoNatureza(Contexto ctx) {
+        return naturezaRendimento(ctx).map(nat -> " Natureza do rendimento " + nat.codigo() + " (EFD-Reinf): " + nat.descricao() + ".")
+                .orElse("");
     }
 
     // ===================== IRRF =====================
@@ -38,7 +76,7 @@ public class AnaliseRetencoesFederais {
     public List<ItemConferencia> irrf(Contexto ctx) {
         var n = ctx.nota();
         String grupo = "IRRF";
-        NaturezaIrrf natureza = ctx.retencoes().naturezaIrrf();
+        NaturezaIrrf natureza = naturezaIrrf(ctx);
         var b = ItemConferencia.de(grupo, "IRRF retido").apresentado(reais(n.irrf()))
                 .confrontada("IRRF informado na nota × natureza do serviço, regime do prestador e tomador");
 
@@ -47,13 +85,20 @@ public class AnaliseRetencoesFederais {
                     .porque("As hipóteses de retenção analisadas se aplicam a pagamentos feitos por pessoa jurídica.").build());
         }
         if (natureza == null || natureza == NaturezaIrrf.NAO_SEI) {
+            if (naturezaRendimento(ctx).isPresent()) {
+                return List.of(b.esperado("Retenção de IRRF prevista na Tabela 01 da EFD-Reinf; alíquota não cadastrada na ferramenta")
+                        .status(Status.ATENCAO).porque("A natureza informada prevê retenção de IR." + textoNatureza(ctx))
+                        .divergencia("Confira a alíquota do IRRF aplicável a esta natureza na legislação.").build());
+            }
             return List.of(b.esperado("Depende da natureza do serviço").status(Status.INFORMACAO_INSUFICIENTE)
                     .porque("A retenção do IRRF depende da natureza do serviço, não da CNAE do prestador.")
-                    .faltando("Natureza do serviço para fins de IRRF (profissional; limpeza/segurança/mão de obra; comissões; não sujeito)")
+                    .faltando("Natureza do rendimento (EFD-Reinf) ou natureza do serviço para o IRRF")
                     .build());
         }
         if (natureza == NaturezaIrrf.NAO_SUJEITO) {
-            b.esperado("Sem retenção de IRRF").porque("O analista indicou que o serviço não está entre as hipóteses de retenção.")
+            b.esperado("Sem retenção de IRRF").porque(naturezaRendimento(ctx).isPresent() && ctx.retencoes().naturezaIrrf() == null
+                    ? "A natureza do rendimento informada não prevê retenção de IR." + textoNatureza(ctx)
+                    : "O analista indicou que o serviço não está entre as hipóteses de retenção.")
                     .regraTexto("Sem hipótese de retenção identificada para a natureza informada.");
             return List.of(nz(n.irrf()).signum() > 0
                     ? b.status(Status.ATENCAO).divergencia("Há IRRF retido sem hipótese de retenção indicada. Confirme a natureza do serviço.").build()
@@ -81,7 +126,8 @@ public class AnaliseRetencoesFederais {
         };
         BigDecimal calculado = percentual(ctx.baseRetencoes(), r.aliquota());
         var dispensa = regras.get("IRRF-DISPENSA-VALOR");
-        b.regra(r).porque("Pagamento de pessoa jurídica a pessoa jurídica não optante do Simples por serviço da natureza indicada.");
+        b.regra(r).porque("Pagamento de pessoa jurídica a pessoa jurídica não optante do Simples por serviço da natureza indicada."
+                + textoNatureza(ctx));
         if (calculado.compareTo(dispensa.limite()) <= 0) {
             b.fundamentacao(dispensa.fundamentacao().get(0))
                     .esperado("Sem retenção: " + reais(calculado) + " é igual ou inferior ao limite de dispensa de " + reais(dispensa.limite()));
@@ -106,7 +152,7 @@ public class AnaliseRetencoesFederais {
         var n = ctx.nota();
         String grupo = "PIS/COFINS/CSLL";
         var itens = new ArrayList<ItemConferencia>();
-        Resposta sujeito = ctx.retencoes().sujeitoCsrf();
+        Resposta sujeito = sujeitoCsrf(ctx);
         boolean posExtincao = !ctx.data().isBefore(EXTINCAO_PIS_COFINS);
         var rSuj = regras.get("CSRF-SUJEICAO");
         var aliq = rSuj.aliquotas();
@@ -140,7 +186,9 @@ public class AnaliseRetencoesFederais {
             statusFalta = Status.INFORMACAO_INSUFICIENTE;
             falta = "Se o serviço está entre os listados no art. 30 da Lei 10.833/2003";
         } else if (sujeito == Resposta.NAO) {
-            motivoSemRetencao = "O analista indicou que o serviço não está entre os listados no art. 30 da Lei 10.833/2003.";
+            motivoSemRetencao = naturezaRendimento(ctx).isPresent() && ctx.retencoes().sujeitoCsrf() == null
+                    ? "A natureza do rendimento informada não prevê retenção de CSLL, COFINS e PIS/Pasep." + textoNatureza(ctx)
+                    : "O analista indicou que o serviço não está entre os listados no art. 30 da Lei 10.833/2003.";
         } else if (!ctx.regimeConhecido()) {
             statusFalta = Status.INFORMACAO_INSUFICIENTE;
             falta = "Regime tributário do fornecedor";
@@ -173,7 +221,8 @@ public class AnaliseRetencoesFederais {
                         : b.status(Status.CORRETO).build());
                 continue;
             }
-            b.porque("Serviço listado no art. 30 da Lei 10.833/2003, pago por pessoa jurídica a prestador não optante do Simples.");
+            b.porque("Serviço listado no art. 30 da Lei 10.833/2003, pago por pessoa jurídica a prestador não optante do Simples."
+                    + textoNatureza(ctx));
             if (dispensado) {
                 b.fundamentacao(dispensa.fundamentacao().get(0)).esperado("Sem retenção: total de " + reais(totalCalculado)
                         + " é igual ou inferior ao limite de dispensa de " + reais(dispensa.limite()));

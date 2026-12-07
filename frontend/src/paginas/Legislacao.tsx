@@ -19,6 +19,75 @@ interface FundamentacaoMotor {
   textoCurto: string;
 }
 
+/**
+ * Buscas nos sites oficiais. O endereço é montado no próprio navegador e aberto em nova aba: o termo
+ * pesquisado não passa pelo servidor desta ferramenta.
+ */
+export const SITES_OFICIAIS: { nome: string; descricao: string; url: (t: string) => string }[] = [
+  {
+    nome: 'Planalto',
+    descricao: 'Leis, leis complementares e decretos',
+    url: (t) => `https://www.google.com/search?q=${encodeURIComponent(`${t} site:planalto.gov.br`)}`,
+  },
+  {
+    nome: 'Receita Federal — normas',
+    descricao: 'Instruções normativas, soluções de consulta',
+    url: (t) => `https://www.google.com/search?q=${encodeURIComponent(`${t} site:normas.receita.fazenda.gov.br`)}`,
+  },
+  {
+    nome: 'Receita Federal — portal',
+    descricao: 'Orientações, perguntas e respostas, Reforma',
+    url: (t) => `https://www.google.com/search?q=${encodeURIComponent(`${t} site:gov.br/receitafederal`)}`,
+  },
+  {
+    nome: 'NFS-e Nacional',
+    descricao: 'Manuais, notas técnicas e leiautes',
+    url: (t) => `https://www.google.com/search?q=${encodeURIComponent(`${t} site:gov.br/nfse`)}`,
+  },
+  {
+    nome: 'Diário Oficial da União',
+    descricao: 'Publicações oficiais',
+    url: (t) => `https://www.in.gov.br/consulta/-/buscar/dou?q=${encodeURIComponent(t)}`,
+  },
+  {
+    nome: 'LexML',
+    descricao: 'Legislação de todas as esferas',
+    url: (t) => `https://www.lexml.gov.br/busca/search?keyword=${encodeURIComponent(t)}`,
+  },
+];
+
+function PesquisaOficial() {
+  const [termo, setTermo] = useState('');
+  const t = termo.trim();
+  return (
+    <section className="bloco" aria-labelledby="tit-pesquisa-oficial">
+      <h2 id="tit-pesquisa-oficial">Pesquisar nos sites oficiais</h2>
+      <p className="texto-suave">
+        Digite o assunto ou o número da norma e escolha onde pesquisar. A busca abre em nova aba, direto no site
+        oficial.
+      </p>
+      <Campo id="pesq-oficial" rotulo="O que você procura?" ajuda="Ex.: LC 214/2025 art. 26, retenção CSRF, IN 1234.">
+        <input id="pesq-oficial" value={termo} onChange={(e) => setTermo(e.target.value)} maxLength={150} />
+      </Campo>
+      <div className="sites-oficiais">
+        {SITES_OFICIAIS.map((s) => (
+          <a
+            key={s.nome}
+            className={`site-oficial${t ? '' : ' desativado'}`}
+            href={t ? s.url(t) : undefined}
+            aria-disabled={!t}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <strong>{s.nome}</strong>
+            <span>{s.descricao}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 const TRIBUTOS = ['ISS', 'IRRF', 'PIS', 'COFINS', 'CSLL', 'INSS', 'CBS', 'IBS', 'IS', 'ICMS'];
 
 export default function Legislacao() {
@@ -47,17 +116,19 @@ export default function Legislacao() {
 
   return (
     <>
-      <Cabecalho titulo="Legislação e fundamentos">
-        Central de normas usadas pela ferramenta, com link para a fonte oficial. Pesquise por palavra-chave ou pelo
-        número do ato.
+      <Cabecalho titulo="Legislação e pesquisa">
+        Pesquise nos sites oficiais ou nas normas que a ferramenta usa.
       </Cabecalho>
+      <PesquisaOficial />
       <form
         className="bloco"
+        aria-label="Normas usadas pela ferramenta"
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
           pesquisar();
         }}
       >
+        <h2>Normas usadas pela ferramenta</h2>
         <div className="grade">
           <Campo id="leg-termo" rotulo="Palavra-chave ou número" ajuda="Ex.: 214, 10.833, retenção, Simples.">
             <input id="leg-termo" value={termo} onChange={(e) => setTermo(e.target.value)} maxLength={100} />

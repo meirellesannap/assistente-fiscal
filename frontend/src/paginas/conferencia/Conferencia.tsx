@@ -38,6 +38,7 @@ import {
 } from './formulario';
 import ResultadoView from './Resultado';
 import FichaCadastral from '../../componentes/FichaCadastral';
+import { ChipsRetencoes, useNaturezas } from '../../componentes/Naturezas';
 
 interface DadosServico {
   servico: { codigo: string; descricao: string };
@@ -485,21 +486,11 @@ export default function Conferencia() {
               aoMudarMunicipio={(v) => set('municipioTomador', v)}
               ajuda="Usado nos serviços em que o ISS é devido no local do tomador."
             />
-            <Campo id="naturezaIrrf" rotulo="Natureza do serviço para o IRRF" ajuda="Define a alíquota de retenção do IRRF.">
-              <select id="naturezaIrrf" value={f.naturezaIrrf} onChange={(e) => set('naturezaIrrf', e.target.value)}>
-                <option value="">Selecione</option>
-                <option value="PROFISSIONAL">Serviço profissional (1,5%) — RIR/2018, art. 714</option>
-                <option value="LIMPEZA_MAO_DE_OBRA">Limpeza, conservação, segurança, vigilância ou locação de mão de obra (1%) — art. 716</option>
-                <option value="COMISSOES">Comissões, corretagens, intermediação (1,5%) — art. 718</option>
-                <option value="NAO_SUJEITO">Não sujeito à retenção de IRRF</option>
-                <option value="NAO_SEI">Não sei</option>
-              </select>
-            </Campo>
-            <div className="campo">
-              <label>Serviço sujeito à retenção de PIS/COFINS/CSLL?</label>
-              <Opcoes nome="sujeitoCsrf" valor={f.sujeitoCsrf} opcoes={SIM_NAO_NAOSEI} aoMudar={(v) => set('sujeitoCsrf', v)} />
-              <span className="ajuda">Lei 10.833/2003, art. 30 (limpeza, segurança, profissionais, entre outros).</span>
-            </div>
+            <CampoNatureza
+              valor={f.naturezaRendimento}
+              codigoServico={f.codigoServico}
+              aoMudar={(v) => set('naturezaRendimento', v)}
+            />
             <div className="campo">
               <label>Há cessão de mão de obra ou empreitada (INSS)?</label>
               <Opcoes nome="cessao" valor={f.cessaoMaoDeObra} opcoes={SIM_NAO_NAOSEI} aoMudar={(v) => set('cessaoMaoDeObra', v)} />
@@ -796,6 +787,51 @@ function BlocoCadastro({ cadastro }: { cadastro: ResultadoCnpj }) {
         {' — consultado em '}
         {dataHora(cadastro.consultadoEm)}
       </div>
+    </div>
+  );
+}
+
+/** Uma pergunta só: a natureza do rendimento (Tabela 01 da EFD-Reinf) define o IRRF e a CSRF. */
+function CampoNatureza({ valor, codigoServico, aoMudar }: { valor: string; codigoServico: string; aoMudar: (v: string) => void }) {
+  const r = useNaturezas();
+  const naturezas = r?.dados.naturezas ?? [];
+  const sugeridas = (r?.dados.servicos[codigoServico] ?? [])
+    .map((c) => naturezas.find((n) => n.codigo === c))
+    .filter((n) => n !== undefined);
+  const escolhida = naturezas.find((n) => n.codigo === valor);
+  return (
+    <div className="campo" style={{ gridColumn: '1 / -1' }}>
+      <label htmlFor="naturezaRendimento">Natureza do rendimento (EFD-Reinf)</label>
+      <select id="naturezaRendimento" value={valor} onChange={(e) => aoMudar(e.target.value)}>
+        <option value="">Selecione</option>
+        {naturezas.map((n) => (
+          <option key={n.codigo} value={n.codigo}>
+            {n.codigo} — {n.descricao}
+          </option>
+        ))}
+        <option value="NAO_SUJEITO">Serviço sem retenção de IRRF e de PIS/COFINS/CSLL</option>
+        <option value="NAO_SEI">Não sei</option>
+      </select>
+      {sugeridas.length > 0 && (
+        <div className="natureza-sugestoes" aria-label="Sugestões para o código de serviço">
+          <span className="ajuda" style={{ margin: 0 }}>
+            Sugestão para o serviço {codigoServico}:
+          </span>
+          {sugeridas.map((n) => (
+            <button key={n.codigo} type="button" className={valor === n.codigo ? 'ativa' : ''} onClick={() => aoMudar(n.codigo)}>
+              {n.codigo} — {n.descricao.replace(/^Remuneração de serviços de /, '')}
+            </button>
+          ))}
+        </div>
+      )}
+      {escolhida ? (
+        <div className="caixa-retencoes">
+          Retenções previstas: <ChipsRetencoes natureza={escolhida} />
+          {escolhida.observacao && <div className="ajuda">{escolhida.observacao}</div>}
+        </div>
+      ) : (
+        <span className="ajuda">Define o IRRF e a retenção de PIS/COFINS/CSLL, conforme a Tabela 01 da EFD-Reinf.</span>
+      )}
     </div>
   );
 }

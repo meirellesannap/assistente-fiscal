@@ -1,0 +1,717 @@
+{
+ "titulo": "Tabela 01 — Natureza do Rendimento (EFD-Reinf), grupo 15: rendimentos pagos/creditados a pessoa jurídica",
+ "fonte": {
+  "nome": "Anexo I dos leiautes da EFD-Reinf, versão 2.1.2 — Tabelas (Receita Federal, pacote de janeiro de 2026)",
+  "url": "http://sped.rfb.gov.br/"
+ },
+ "observacao": "Descrições e tributos transcritos da Tabela 01 oficial. A associação de cada natureza a subitens da LC 116/2003 e à alíquota do IRRF foi feita pela equipe (pendente de validação): a natureza correta depende do serviço efetivamente contratado.",
+ "statusValidacao": "PENDENTE_VALIDACAO",
+ "naturezas": [
+  {
+   "codigo": "15001",
+   "descricao": "Importâncias pagas ou creditadas a cooperativas de trabalho relativas a serviços pessoais que lhes forem prestados por associados destas ou colocados à disposição",
+   "tributos": [
+    "IR"
+   ],
+   "categoriaIrrf": null
+  },
+  {
+   "codigo": "15002",
+   "descricao": "Importâncias pagas ou creditadas a associações de profissionais ou assemelhadas, relativas a serviços pessoais que lhes forem prestados por associados destas ou colocados à disposição",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": null
+  },
+  {
+   "codigo": "15003",
+   "descricao": "Remuneração de serviços de administração de bens ou negócios em geral, exceto consórcios ou fundos mútuos para aquisição de bens",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15004",
+   "descricao": "Remuneração de serviços de advocacia",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15005",
+   "descricao": "Remuneração de serviços de análise clínica laboratorial",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15006",
+   "descricao": "Remuneração de serviços de análises técnicas",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15007",
+   "descricao": "Remuneração de serviços de arquitetura",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15008",
+   "descricao": "Remuneração de serviços de assessoria e consultoria técnica, exceto serviço de assistência técnica prestado a terceiros e concernente a ramo de indústria ou comércio explorado pelo prestador do serviço",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15009",
+   "descricao": "Remuneração de serviços de assistência social",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15010",
+   "descricao": "Remuneração de serviços de auditoria",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15011",
+   "descricao": "Remuneração de serviços de avaliação e perícia",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15012",
+   "descricao": "Remuneração de serviços de biologia e biomedicina",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15013",
+   "descricao": "Remuneração de serviços de cálculo em geral",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15014",
+   "descricao": "Remuneração de serviços de consultoria",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15015",
+   "descricao": "Remuneração de serviços de contabilidade",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15016",
+   "descricao": "Remuneração de serviços de desenho técnico",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15017",
+   "descricao": "Remuneração de serviços de economia",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15018",
+   "descricao": "Remuneração de serviços de elaboração de projetos",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15019",
+   "descricao": "Remuneração de serviços de engenharia, exceto construção de estradas, pontes, prédios e obras assemelhadas",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15020",
+   "descricao": "Remuneração de serviços de ensino e treinamento",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15021",
+   "descricao": "Remuneração de serviços de estatística",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15022",
+   "descricao": "Remuneração de serviços de fisioterapia",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15023",
+   "descricao": "Remuneração de serviços de fonoaudiologia",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15024",
+   "descricao": "Remuneração de serviços de geologia",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15025",
+   "descricao": "Remuneração de serviços de leilão",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15026",
+   "descricao": "Remuneração de serviços de medicina, exceto aquela prestada por ambulatório, banco de sangue, casa de saúde, casa de recuperação ou repouso sob orientação médica, hospital e pronto-socorro",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15027",
+   "descricao": "Remuneração de serviços de nutricionismo e dietética",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15028",
+   "descricao": "Remuneração de serviços de odontologia",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15029",
+   "descricao": "Remuneração de serviços de organização de feiras de amostras, congressos, seminários, simpósios e congêneres",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15030",
+   "descricao": "Remuneração de serviços de pesquisa em geral",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15031",
+   "descricao": "Remuneração de serviços de planejamento",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15032",
+   "descricao": "Remuneração de serviços de programação",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15033",
+   "descricao": "Remuneração de serviços de prótese",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15034",
+   "descricao": "Remuneração de serviços de psicologia e psicanálise",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15035",
+   "descricao": "Remuneração de serviços de química",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15036",
+   "descricao": "Remuneração de serviços de radiologia e radioterapia",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15037",
+   "descricao": "Remuneração de serviços de relações públicas",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15038",
+   "descricao": "Remuneração de serviços de despachante",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15039",
+   "descricao": "Remuneração de serviços de terapêutica ocupacional",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15040",
+   "descricao": "Remuneração de serviços de tradução ou interpretação comercial",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15041",
+   "descricao": "Remuneração de serviços de urbanismo",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15042",
+   "descricao": "Remuneração de serviços de veterinária",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "PROFISSIONAL"
+  },
+  {
+   "codigo": "15043",
+   "descricao": "Remuneração de serviços de limpeza",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "LIMPEZA_MAO_DE_OBRA"
+  },
+  {
+   "codigo": "15044",
+   "descricao": "Remuneração de serviços de conservação/manutenção, exceto reformas e obras assemelhadas",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "LIMPEZA_MAO_DE_OBRA",
+   "observacao": "A alíquota de 1% do RIR/2018, art. 716, cita limpeza, conservação, segurança, vigilância e locação de mão de obra. Para manutenção, confira o enquadramento."
+  },
+  {
+   "codigo": "15045",
+   "descricao": "Remuneração de serviços de segurança/vigilância/transporte de valores",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "LIMPEZA_MAO_DE_OBRA",
+   "observacao": "A alíquota de 1% do RIR/2018, art. 716, cita segurança e vigilância. Para transporte de valores, confira o enquadramento."
+  },
+  {
+   "codigo": "15046",
+   "descricao": "Remuneração de serviços de locação de mão de obra",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": "LIMPEZA_MAO_DE_OBRA"
+  },
+  {
+   "codigo": "15047",
+   "descricao": "Remuneração de serviços de assessoria creditícia, mercadológica, gestão de crédito, seleção e riscos e administração de contas a pagar e a receber",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": null
+  },
+  {
+   "codigo": "15048",
+   "descricao": "Pagamentos referentes à aquisição de autopeças",
+   "tributos": [
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": null
+  },
+  {
+   "codigo": "15049",
+   "descricao": "Pagamentos a entidades imunes ou isentas — IN RFB 1.234/2012",
+   "tributos": [],
+   "categoriaIrrf": null
+  },
+  {
+   "codigo": "15050",
+   "descricao": "Pagamento a título de transporte internacional de valores efetuado por empresas nacionais e a estaleiros navais brasileiros nas atividades de conservação, modernização, conversão e reparo de embarcações pré-registradas ou registradas no Registro Especial Brasileiro (REB)",
+   "tributos": [
+    "IR",
+    "CSLL"
+   ],
+   "categoriaIrrf": null
+  },
+  {
+   "codigo": "15051",
+   "descricao": "Pagamento efetuado a empresas estrangeiras de transporte de valores",
+   "tributos": [
+    "IR"
+   ],
+   "categoriaIrrf": null
+  },
+  {
+   "codigo": "15052",
+   "descricao": "Demais comissões, corretagens, ou qualquer outra importância paga/creditada pela representação comercial ou pela mediação na realização de negócios civis e comerciais, que não se enquadrem nas situações listadas nos códigos do grupo 20",
+   "tributos": [
+    "IR"
+   ],
+   "categoriaIrrf": "COMISSOES"
+  },
+  {
+   "codigo": "15099",
+   "descricao": "Demais rendimentos de serviços técnicos, de assistência técnica, de assistência administrativa e semelhantes",
+   "tributos": [
+    "IR",
+    "CSLL",
+    "COFINS",
+    "PIS/Pasep"
+   ],
+   "categoriaIrrf": null
+  }
+ ],
+ "servicos": {
+  "1.02": [
+   "15032"
+  ],
+  "1.06": [
+   "15014",
+   "15008"
+  ],
+  "4.01": [
+   "15026",
+   "15012"
+  ],
+  "4.02": [
+   "15005",
+   "15036"
+  ],
+  "4.08": [
+   "15039",
+   "15022",
+   "15023"
+  ],
+  "4.10": [
+   "15027"
+  ],
+  "4.12": [
+   "15028"
+  ],
+  "4.14": [
+   "15033"
+  ],
+  "4.15": [
+   "15034"
+  ],
+  "4.16": [
+   "15034"
+  ],
+  "5.01": [
+   "15042"
+  ],
+  "7.01": [
+   "15019",
+   "15007",
+   "15024",
+   "15041"
+  ],
+  "7.03": [
+   "15018",
+   "15031"
+  ],
+  "7.10": [
+   "15043",
+   "15044"
+  ],
+  "7.19": [
+   "15019"
+  ],
+  "8.01": [
+   "15020"
+  ],
+  "8.02": [
+   "15020"
+  ],
+  "10.01": [
+   "15052"
+  ],
+  "10.03": [
+   "15052"
+  ],
+  "10.04": [
+   "15052"
+  ],
+  "10.05": [
+   "15052"
+  ],
+  "10.09": [
+   "15052"
+  ],
+  "11.02": [
+   "15045"
+  ],
+  "14.01": [
+   "15044"
+  ],
+  "17.01": [
+   "15014",
+   "15008"
+  ],
+  "17.02": [
+   "15040"
+  ],
+  "17.03": [
+   "15031"
+  ],
+  "17.05": [
+   "15046"
+  ],
+  "17.09": [
+   "15011",
+   "15006"
+  ],
+  "17.10": [
+   "15029"
+  ],
+  "17.12": [
+   "15003"
+  ],
+  "17.13": [
+   "15025"
+  ],
+  "17.14": [
+   "15004"
+  ],
+  "17.16": [
+   "15010"
+  ],
+  "17.18": [
+   "15013"
+  ],
+  "17.19": [
+   "15015"
+  ],
+  "17.20": [
+   "15017",
+   "15014"
+  ],
+  "17.21": [
+   "15021"
+  ],
+  "17.23": [
+   "15047"
+  ],
+  "32.01": [
+   "15016"
+  ]
+ },
+ "observacoesServicos": {
+  "4.03": "Serviços de hospital, ambulatório, pronto-socorro, casa de saúde e casa de recuperação estão excluídos da natureza 15026 (medicina). Confira o contrato para escolher a natureza.",
+  "17.02": "Só a parte de tradução ou interpretação comercial corresponde à natureza 15040."
+ }
+}

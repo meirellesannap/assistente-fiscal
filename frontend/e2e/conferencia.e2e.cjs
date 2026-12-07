@@ -42,8 +42,8 @@ const CAPTURAS = process.argv[3];
   await pagina.getByLabel(/CSLL retida/).fill('1000');
   await pagina.getByRole('button', { name: 'Continuar' }).click();
 
-  await pagina.locator('#naturezaIrrf').selectOption('PROFISSIONAL');
-  await pagina.locator('input[name="sujeitoCsrf"]').first().check();
+  await pagina.locator('#naturezaRendimento').selectOption('15026');
+  await pagina.getByText('Retenções previstas').waitFor();
   await pagina.getByRole('button', { name: 'Continuar' }).click();
 
   await pagina.getByLabel('NBS', { exact: true }).fill('123012100');
@@ -73,7 +73,7 @@ const CAPTURAS = process.argv[3];
   for (const [rota, titulo] of [
     ['/consulta', 'Consulta tributária'],
     ['/reforma', 'Reforma Tributária do Consumo'],
-    ['/legislacao', 'Legislação e fundamentos'],
+    ['/legislacao', 'Legislação e pesquisa'],
     ['/atualizacoes', 'Atualizações tributárias'],
     ['/sobre', 'Sobre a ferramenta'],
   ]) {
@@ -89,7 +89,7 @@ const CAPTURAS = process.argv[3];
   movel.on('pageerror', (e) => erros.push(String(e)));
   await movel.goto(URL + '/conferencia');
   await movel.getByRole('button', { name: 'Menu' }).click();
-  await movel.getByRole('link', { name: /Sobre a ferramenta/ }).waitFor();
+  await movel.getByRole('link', { name: 'Sobre', exact: true }).waitFor();
   if (CAPTURAS) await movel.screenshot({ path: `${CAPTURAS}/05-celular-menu.png` });
 
   await navegador.close();

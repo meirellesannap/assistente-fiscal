@@ -40,7 +40,7 @@ function abrir(caminho: string) {
 }
 
 describe('página inicial e menu', () => {
-  it('exibe título, subtítulo e os seis itens do menu', async () => {
+  it('exibe título, subtítulo e os itens do menu', async () => {
     simularApi({ '/api/status': { resposta: STATUS } });
     abrir('/');
     expect(screen.getByRole('heading', { name: 'ASSISTENTE FISCAL INTELIGENTE' })).toBeInTheDocument();
@@ -50,12 +50,13 @@ describe('página inicial e menu', () => {
       'Conferência fiscal',
       'Consulta tributária',
       'Reforma Tributária',
-      'Legislação e fundamentos',
-      'Atualizações tributárias',
-      'Sobre a ferramenta',
+      'Legislação e pesquisa',
     ]) {
       expect(within(menu).getByText(item)).toBeInTheDocument();
     }
+    const outras = screen.getByRole('navigation', { name: 'Outras páginas' });
+    expect(within(outras).getByText('Atualizações')).toBeInTheDocument();
+    expect(within(outras).getByText('Sobre')).toBeInTheDocument();
     expect(await screen.findByText('Motores oficiais disponíveis')).toBeInTheDocument();
   });
 
@@ -206,9 +207,17 @@ describe('resultado da conferência', () => {
   it('exibe a tabela com as colunas exigidas, status, fundamentação e cálculo', async () => {
     const u = userEvent.setup();
     render(<ResultadoView resultado={RESULTADO} aoNovaConferencia={() => {}} />);
-    for (const col of ['Informação analisada', 'Na nota', 'Esperado', 'Resultado', 'Divergência', 'Fundamentação', 'Fonte', 'Vigência']) {
+    for (const col of ['Informação analisada', 'Na nota', 'Esperado', 'Resultado']) {
       expect(screen.getByRole('columnheader', { name: col })).toBeInTheDocument();
     }
+    expect(screen.getAllByRole('columnheader')).toHaveLength(4);
+    // a divergência aparece junto do resultado
+    expect(screen.getByText('Município diferente do local da prestação')).toBeInTheDocument();
+    // itens corretos ficam recolhidos
+    const tabela0 = screen.getAllByRole('table')[0];
+    expect(within(tabela0).queryByText('Valor do ISS')).not.toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: /Mostrar itens corretos ou não aplicáveis \(1\)/ }));
+    expect(within(tabela0).getByText('Valor do ISS')).toBeInTheDocument();
     expect(screen.getByText('1 divergência encontrada.')).toBeInTheDocument();
     const tabela = screen.getAllByRole('table')[0];
     expect(within(tabela).getAllByText('DIVERGENTE').length).toBeGreaterThan(0);
@@ -257,6 +266,7 @@ describe('legislação', () => {
     const link = await screen.findByRole('link', { name: 'Lei Complementar nº 214/2025' });
     expect(link).toHaveAttribute('href', 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm');
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    expect(screen.getByRole('heading', { name: 'Legislação e pesquisa', level: 1 })).toBeInTheDocument();
     await userEvent.setup().type(screen.getByLabelText(/Palavra-chave/), '214{enter}');
     await waitFor(() => expect(chamadas.some((c) => c.url.includes('termo=214'))).toBe(true));
   });
@@ -277,5 +287,55 @@ describe('erros da API', () => {
     await u.type(screen.getByLabelText('cClassTrib'), '200029');
     await u.click(screen.getByRole('button', { name: 'Consultar' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('A calculadora oficial não respondeu.');
+  });
+});
+
+describe('pesquisa nos sites oficiais', () => {
+  it('monta os links de busca no navegador, sem passar pelo servidor', async () => {
+    const chamadas = simularApi({ '/api/status': { resposta: STATUS }, '/api/legislacao': { resposta: { versaoCatalogo: '1', atos: [] } } });
+    abrir('/legislacao');
+    const u = userEvent.setup();
+    await u.type(screen.getByLabelText(/O que você procura/), 'retenção CSRF');
+    const planalto = screen.getByRole('link', { name: /Planalto/ });
+    expect(planalto).toHaveAttribute('href', expect.stringContaining('site%3Aplanalto.gov.br'));
+    expect(planalto).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: /LexML/ })).toHaveAttribute('href', 'https://www.lexml.gov.br/busca/search?keyword=reten%C3%A7%C3%A3o%20CSRF');
+    expect(chamadas.some((c) => c.url.includes('CSRF'))).toBe(false);
+  });
+});
+
+describe('natureza do rendimento', () => {
+  it('lista as naturezas com as retenções previstas', async () => {
+    const u = userEvent.setup();
+    simularApi({
+      '/api/status': { resposta: STATUS },
+      '/api/consulta/naturezas-rendimento': {
+        resposta: {
+          tipoInformacao: 'NORMATIVA',
+          fontes: [],
+          avisos: [],
+          dados: {
+            servicos: { '17.19': ['15015'] },
+            naturezas: [
+              {
+                codigo: '15015',
+                descricao: 'Rendimento de serviços de contabilidade',
+                retencoes: [
+                  { tributo: 'IRRF', aliquota: '1,5%' },
+                  { tributo: 'CSLL', aliquota: '1%' },
+                ],
+              },
+              { codigo: '15049', descricao: 'Natureza sem retenção', retencoes: [] },
+            ],
+          },
+        },
+      },
+    });
+    abrir('/consulta');
+    await u.click(screen.getByRole('tab', { name: 'Natureza do rendimento' }));
+    expect(await screen.findByText('Rendimento de serviços de contabilidade')).toBeInTheDocument();
+    expect(screen.getByText('IRRF')).toBeInTheDocument();
+    await u.type(screen.getByLabelText(/Filtrar por código/), 'contab');
+    expect(screen.queryByText('Natureza sem retenção')).not.toBeInTheDocument();
   });
 });

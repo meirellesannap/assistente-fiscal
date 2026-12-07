@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import FichaCadastral from '../componentes/FichaCadastral';
+import { ChipsRetencoes, useNaturezas, type NaturezaRendimento } from '../componentes/Naturezas';
 import { obter, type Regra, type RespostaConsulta, type ResultadoCnpj } from '../api';
 import {
   Avisos,
@@ -27,15 +28,19 @@ import {
   soDigitos,
 } from '../util/mascaras';
 
-type Aba = 'cnpj' | 'cnae' | 'servico' | 'nbs' | 'ncm' | 'cst' | 'aliquotas' | 'simples' | 'tributo';
+type Aba = 'cnpj' | 'cnae' | 'servico' | 'natureza' | 'nbs' | 'ncm' | 'cst' | 'aliquotas' | 'simples' | 'tributo';
 
+/** As consultas mais usadas ficam sempre visíveis; as demais, em "Mais consultas". */
 const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'cnpj', rotulo: 'CNPJ' },
-  { id: 'cnae', rotulo: 'CNAE' },
   { id: 'servico', rotulo: 'Código de serviço' },
+  { id: 'natureza', rotulo: 'Natureza do rendimento' },
   { id: 'nbs', rotulo: 'NBS' },
-  { id: 'ncm', rotulo: 'NCM' },
   { id: 'cst', rotulo: 'CST / cClassTrib' },
+];
+const MAIS_ABAS: { id: Aba; rotulo: string }[] = [
+  { id: 'cnae', rotulo: 'CNAE' },
+  { id: 'ncm', rotulo: 'NCM' },
   { id: 'aliquotas', rotulo: 'Município e alíquotas' },
   { id: 'simples', rotulo: 'Simples Nacional' },
   { id: 'tributo', rotulo: 'Tributo e regras' },
@@ -43,22 +48,27 @@ const ABAS: { id: Aba; rotulo: string }[] = [
 
 export default function Consulta() {
   const [aba, setAba] = useState<Aba>('cnpj');
+  const [mais, setMais] = useState(false);
+  const visiveis = mais || MAIS_ABAS.some((a) => a.id === aba) ? [...ABAS, ...MAIS_ABAS] : ABAS;
   return (
     <>
-      <Cabecalho titulo="Consulta tributária">
-        Pesquise informações cadastrais e normativas. Cada resposta indica se a informação é cadastral, normativa ou
-        uma conclusão da ferramenta, com a fonte e a data de referência.
-      </Cabecalho>
+      <Cabecalho titulo="Consulta tributária">Escolha o que quer consultar. Cada resposta mostra a fonte e a data.</Cabecalho>
       <div className="abas" role="tablist">
-        {ABAS.map((a) => (
+        {visiveis.map((a) => (
           <button key={a.id} role="tab" aria-selected={aba === a.id} className={aba === a.id ? 'ativa' : ''} onClick={() => setAba(a.id)}>
             {a.rotulo}
           </button>
         ))}
+        {visiveis === ABAS && (
+          <button type="button" className="mais-abas" onClick={() => setMais(true)}>
+            Mais consultas ▾
+          </button>
+        )}
       </div>
       {aba === 'cnpj' && <ConsultaCnpj />}
       {aba === 'cnae' && <ConsultaCnae />}
       {aba === 'servico' && <ConsultaServico />}
+      {aba === 'natureza' && <ConsultaNatureza />}
       {aba === 'nbs' && <ConsultaNbs />}
       {aba === 'ncm' && <ConsultaNcm />}
       {aba === 'cst' && <ConsultaCst />}
@@ -250,6 +260,13 @@ interface DadosServico {
   nbsRelacionadas: { nbs: string; descricao: string }[];
   localIncidenciaIss: { local: string; regra: string; questionado: boolean };
   tomadorResponsavelPelaLc116: boolean;
+  retencoes?: {
+    iss: string;
+    naturezas: NaturezaRendimento[];
+    observacaoNatureza?: string;
+    inss: string;
+    simples: string;
+  };
 }
 
 function ConsultaServico() {
@@ -279,43 +296,32 @@ function ConsultaServico() {
             <dd>
               <strong>{c.dados.dados.servico.codigo}</strong> — {c.dados.dados.servico.descricao}
             </dd>
-            <dt>Vigência na base</dt>
-            <dd>
-              {isoParaData(c.dados.dados.servico.inicioVigencia)}
-              {c.dados.dados.servico.fimVigencia ? ` a ${isoParaData(c.dados.dados.servico.fimVigencia)}` : ' em diante'}
-            </dd>
-            <dt>Local de incidência do ISS</dt>
+            <dt>Local do ISS</dt>
             <dd>
               {c.dados.dados.localIncidenciaIss.local}
-              <br />
-              <span className="texto-suave">{c.dados.dados.localIncidenciaIss.regra}</span>
+              <span className="texto-suave"> ({c.dados.dados.localIncidenciaIss.regra})</span>
               {c.dados.dados.localIncidenciaIss.questionado && <span className="etiqueta pendente">Questionado no STF</span>}
             </dd>
-            <dt>Tomador responsável (art. 6º, § 2º, II)</dt>
-            <dd>{c.dados.dados.tomadorResponsavelPelaLc116 ? 'Sim, quando pessoa jurídica' : 'Não pela LC 116 (verifique a lei municipal)'}</dd>
           </dl>
+          {c.dados.dados.retencoes && <RetencoesDoServico r={c.dados.dados.retencoes} />}
           {c.dados.dados.nbsRelacionadas.length > 0 && (
-            <>
-              <h4 style={{ marginTop: '1rem' }}>NBS correlacionadas (tabela oficial LC 116 × NBS)</h4>
+            <details style={{ marginTop: '0.8rem' }}>
+              <summary>NBS correlacionadas ({c.dados.dados.nbsRelacionadas.length})</summary>
               <div className="tabela-wrap">
                 <table>
-                  <thead>
-                    <tr>
-                      <th>NBS</th>
-                      <th>Descrição</th>
-                    </tr>
-                  </thead>
                   <tbody>
                     {c.dados.dados.nbsRelacionadas.map((n) => (
                       <tr key={n.nbs}>
-                        <td className="mono">{mascararNbs(n.nbs)}</td>
+                        <td className="mono" style={{ width: 120 }}>
+                          {mascararNbs(n.nbs)}
+                        </td>
                         <td>{n.descricao}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </>
+            </details>
           )}
         </Resposta>
       )}
@@ -354,6 +360,87 @@ function ConsultaServico() {
         )}
       </div>
     </>
+  );
+}
+
+/** Quais tributos o tomador pessoa jurídica retém por lei neste serviço. */
+function RetencoesDoServico({ r }: { r: NonNullable<DadosServico['retencoes']> }) {
+  return (
+    <div className="caixa-retencoes" style={{ marginTop: '0.9rem' }}>
+      <h4 style={{ margin: '0 0 0.5rem' }}>Retenções na fonte (tomador pessoa jurídica)</h4>
+      <dl className="lista-dados">
+        <dt>ISS</dt>
+        <dd>{r.iss}</dd>
+        <dt>Federais</dt>
+        <dd>
+          {r.naturezas.length === 0 ? (
+            <span>
+              Dependem da natureza do rendimento, que não foi identificada automaticamente para este serviço. Veja a tabela
+              completa na aba "Natureza do rendimento".
+            </span>
+          ) : (
+            r.naturezas.map((n) => (
+              <div key={n.codigo} style={{ marginBottom: '0.45rem' }}>
+                <div>
+                  Natureza <strong>{n.codigo}</strong> — {n.descricao}
+                </div>
+                <ChipsRetencoes natureza={n} />
+                {n.observacao && <div className="ajuda">{n.observacao}</div>}
+              </div>
+            ))
+          )}
+          {r.observacaoNatureza && <div className="ajuda">{r.observacaoNatureza}</div>}
+        </dd>
+        <dt>INSS</dt>
+        <dd>{r.inss}</dd>
+      </dl>
+      <p className="ajuda" style={{ margin: '0.4rem 0 0' }}>
+        {r.simples}. A natureza é sugerida pelo código de serviço: confirme pelo serviço efetivamente contratado.
+      </p>
+    </div>
+  );
+}
+
+// ---------------- Natureza do rendimento ----------------
+function ConsultaNatureza() {
+  const r = useNaturezas();
+  const [busca, setBusca] = useState('');
+  const termo = busca.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const lista = (r?.dados.naturezas ?? []).filter(
+    (n) => !termo || n.codigo.includes(termo) || n.descricao.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(termo),
+  );
+  if (!r) return <Carregando />;
+  return (
+    <Resposta r={r}>
+      <Campo id="q-nat" rotulo="Filtrar por código ou palavra" ajuda="Ex.: contabilidade, limpeza, 15015.">
+        <input id="q-nat" value={busca} onChange={(e) => setBusca(e.target.value)} />
+      </Campo>
+      <div className="tabela-wrap" style={{ marginTop: '0.6rem' }}>
+        <table>
+          <thead>
+            <tr>
+              <th style={{ width: 80 }}>Código</th>
+              <th>Natureza do rendimento</th>
+              <th style={{ width: '34%' }}>Retenções previstas</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lista.map((n) => (
+              <tr key={n.codigo}>
+                <td className="mono">{n.codigo}</td>
+                <td>
+                  {n.descricao}
+                  {n.observacao && <div className="ajuda">{n.observacao}</div>}
+                </td>
+                <td>
+                  <ChipsRetencoes natureza={n} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Resposta>
   );
 }
 

@@ -13,9 +13,12 @@ export const MENU = [
   { caminho: '/conferencia', rotulo: 'Conferência fiscal' },
   { caminho: '/consulta', rotulo: 'Consulta tributária' },
   { caminho: '/reforma', rotulo: 'Reforma Tributária' },
-  { caminho: '/legislacao', rotulo: 'Legislação e fundamentos' },
-  { caminho: '/atualizacoes', rotulo: 'Atualizações tributárias' },
-  { caminho: '/sobre', rotulo: 'Sobre a ferramenta' },
+  { caminho: '/legislacao', rotulo: 'Legislação e pesquisa' },
+];
+
+export const MENU_SECUNDARIO = [
+  { caminho: '/atualizacoes', rotulo: 'Atualizações' },
+  { caminho: '/sobre', rotulo: 'Sobre' },
 ];
 
 interface StatusResumo {
@@ -70,6 +73,13 @@ export default function App() {
           {MENU.map((m, i) => (
             <NavLink key={m.caminho} to={m.caminho} className={({ isActive }) => (isActive ? 'ativo' : '')}>
               <span className="num">{i + 1}</span>
+              {m.rotulo}
+            </NavLink>
+          ))}
+        </nav>
+        <nav className="menu-secundario" aria-label="Outras páginas">
+          {MENU_SECUNDARIO.map((m) => (
+            <NavLink key={m.caminho} to={m.caminho} className={({ isActive }) => (isActive ? 'ativo' : '')}>
               {m.rotulo}
             </NavLink>
           ))}

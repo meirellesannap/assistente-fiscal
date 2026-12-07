@@ -186,15 +186,12 @@ tr.linha-ATENCAO td:first-child { box-shadow: inset 4px 0 0 #d99a00; }
 tr.linha-CORRETO td:first-child { box-shadow: inset 4px 0 0 var(--verde); }
 tr.detalhe td { background: #fafbfb; border-top: none; }
 tr.grupo td { background: var(--cinza-claro); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--grafite); }
-table.conferencia { min-width: 1080px; table-layout: fixed; font-size: 0.82rem; }
-table.conferencia th:nth-child(1) { width: 17%; }
-table.conferencia th:nth-child(2) { width: 11%; }
-table.conferencia th:nth-child(3) { width: 15%; }
-table.conferencia th:nth-child(4) { width: 132px; }
-table.conferencia th:nth-child(5) { width: 14%; }
-table.conferencia th:nth-child(6) { width: 16%; }
-table.conferencia th:nth-child(7) { width: 10%; }
-table.conferencia th:nth-child(8) { width: 9%; }
+table.conferencia { min-width: 640px; table-layout: fixed; font-size: 0.86rem; }
+table.conferencia th:nth-child(1) { width: 30%; }
+table.conferencia th:nth-child(2) { width: 22%; }
+table.conferencia th:nth-child(3) { width: 30%; }
+table.conferencia th:nth-child(4) { width: 18%; }
+table.conferencia .divergencia { margin-top: 0.3rem; font-size: 0.8rem; }
 table.conferencia td { overflow-wrap: anywhere; }
 table.conferencia .selo { white-space: normal; overflow-wrap: normal; word-break: keep-all; }
 .td-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -283,3 +280,26 @@ details ul {
   font-size: 0.82rem;
   color: #5b6560;
 }
+
+/* Retenções previstas */
+.chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.chip { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--verde-claro); color: var(--verde-escuro); font-size: 0.82rem; border: 1px solid #b9d4c1; }
+.chip b { font-weight: 700; }
+.natureza-sugestoes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.natureza-sugestoes button { font-size: 0.8rem; padding: 0.25rem 0.6rem; background: #fff; border: 1px solid var(--verde); color: var(--verde-escuro); border-radius: 999px; }
+.natureza-sugestoes button.ativa { background: var(--verde); color: #fff; }
+.caixa-retencoes { background: #fafbfb; border: 1px solid var(--borda); border-radius: 8px; padding: 0.7rem 0.9rem; margin-top: 0.5rem; font-size: 0.88rem; }
+.abas .mais-abas { color: var(--verde-escuro); font-weight: 600; }
+
+/* Menu secundário (páginas de apoio) */
+.menu-secundario { display: flex; gap: 0.25rem 1rem; flex-wrap: wrap; margin: 1rem 0.75rem 0; padding-top: 0.75rem; border-top: 1px solid var(--preto-2); }
+.menu-secundario a { color: #9aa0a6; font-size: 0.82rem; text-decoration: none; }
+.menu-secundario a:hover, .menu-secundario a.ativo { color: #fff; }
+
+/* Pesquisa nos sites oficiais */
+.sites-oficiais { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+.site-oficial { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.7rem 0.85rem; border: 1px solid #d5d9d6; border-radius: 8px; text-decoration: none; color: inherit; background: #fff; }
+.site-oficial strong { color: var(--verde); }
+.site-oficial span { font-size: 0.82rem; color: #5f6368; }
+.site-oficial:hover { border-color: var(--verde); }
+.site-oficial.desativado { opacity: 0.5; pointer-events: none; }

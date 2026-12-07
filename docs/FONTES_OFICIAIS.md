@@ -54,6 +54,23 @@ Atos cadastrados com nome, número, data, órgão, assunto, link oficial, vigên
 As fundamentações do IBS/CBS por cClassTrib vêm diretamente da base oficial da calculadora
 (`/dados-abertos/fundamentacoes-legais`).
 
+## Natureza do rendimento (`naturezas-rendimento.json`)
+
+- **Tabela 01 — Natureza do Rendimento**, do *Anexo I dos leiautes da EFD-Reinf, versão 2.1.2 — Tabelas*
+  (Receita Federal, pacote de janeiro de 2026, publicado em http://sped.rfb.gov.br/). Foram cadastrados os códigos do
+  grupo 15 (rendimentos pagos ou creditados a pessoa jurídica) e a coluna "Tributos" (IR, CSLL, COFINS, PIS/Pasep).
+- O texto da tabela foi obtido de uma cópia extraída do arquivo oficial, porque os sites gov.br não estavam
+  acessíveis no ambiente de desenvolvimento. **Conferir com o arquivo oficial** antes de validar.
+- Alíquotas: IRRF 1,5% (RIR/2018, art. 714), 1% (art. 716) e comissões 1,5%; CSRF 4,65% (Lei 10.833/2003, art. 30).
+- As sugestões de natureza por subitem da LC 116/2003 foram feitas pela equipe e estão **pendentes de validação**.
+
+## Pesquisa nos sites oficiais (página Legislação e pesquisa)
+
+Os botões abrem, em nova aba, a busca do próprio site (DOU, LexML) ou uma busca do Google restrita ao domínio oficial
+(`site:planalto.gov.br`, `site:normas.receita.fazenda.gov.br`, `site:gov.br/receitafederal`, `site:gov.br/nfse`). O
+endereço é montado no navegador; o termo pesquisado não passa pelo servidor da ferramenta. Os endereços de busca não
+puderam ser testados no ambiente de desenvolvimento (sem acesso aos sites gov.br).
+
 ## Fontes monitoradas (`fontes-monitoradas.json`)
 
 | Fonte | Endereço |

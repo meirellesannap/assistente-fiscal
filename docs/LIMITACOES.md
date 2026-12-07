@@ -16,6 +16,10 @@ Esta lista é parte da entrega: o que a ferramenta **não** faz, ou faz com ress
 | Imposto Seletivo não se aplica aos serviços da conferência. | Indicado na consulta de NBS. |
 | Retenções de IRRF com natureza fora das três hipóteses cadastradas (arts. 714, 716 e 718 do RIR/2018). | O analista escolhe "Não sujeito" ou "Não sei" (resultado INFORMAÇÃO INSUFICIENTE). |
 
+- A ligação entre o código de serviço (LC 116/2003) e a natureza do rendimento da EFD-Reinf é uma **sugestão** da
+  equipe, pendente de validação: a natureza correta depende do serviço efetivamente contratado. Naturezas sem
+  alíquota de IRRF cadastrada geram "Atenção" na conferência.
+
 ## Motores oficiais
 
 | Limitação | Alternativa |
