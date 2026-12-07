@@ -28,6 +28,7 @@ apt-get install -y -qq openjdk-25-jdk-headless maven git curl ca-certificates >/
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
 
 echo "==> 2/6 Baixando o projeto"
+como() { runuser -u "$USUARIO" -- env JAVA_HOME="$JAVA_HOME" HOME=/home/$USUARIO "$@"; }
 id "$USUARIO" >/dev/null 2>&1 || useradd --system --create-home --home-dir /home/$USUARIO --shell /usr/sbin/nologin "$USUARIO"
 if [ -d "$DESTINO/.git" ]; then
   como git -C "$DESTINO" pull --quiet --ff-only
@@ -36,7 +37,6 @@ else
   chown -R "$USUARIO:" "$DESTINO"
 fi
 mkdir -p "$DADOS" && chown -R "$USUARIO:" "$DADOS"
-como() { runuser -u "$USUARIO" -- env JAVA_HOME="$JAVA_HOME" HOME=/home/$USUARIO "$@"; }
 
 echo "==> 3/6 Preparando as calculadoras oficiais da Receita Federal (alguns minutos)"
 como bash "$DESTINO/scripts/preparar-motores.sh" >/tmp/assistente-preparar.log 2>&1 \
