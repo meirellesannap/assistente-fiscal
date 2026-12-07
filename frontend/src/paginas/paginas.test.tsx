@@ -119,6 +119,7 @@ describe('conferência', () => {
             situacaoCadastral: 'ATIVA',
             opcaoSimples: true,
             opcaoMei: false,
+            regimeApurado: 'SIMPLES_NACIONAL',
             fonte: { nome: 'BrasilAPI (dados abertos do CNPJ)', oficial: false },
           },
         },

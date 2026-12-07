@@ -154,10 +154,7 @@ export default function Conferencia() {
       setCadastro(r);
       const d = r.dados;
       if (r.situacao === 'ENCONTRADO' && d) {
-        let regime: Regime | '' = '';
-        if (d.opcaoMei === true) regime = 'MEI';
-        else if (d.opcaoSimples === true) regime = 'SIMPLES_NACIONAL';
-        else if (d.opcaoSimples === false) regime = 'REGIME_REGULAR';
+        const regime: Regime | '' = (d.regimeApurado as Regime | undefined) ?? '';
         setF((a) => ({
           ...a,
           razaoSocial: d.razaoSocial ?? a.razaoSocial,
@@ -272,7 +269,9 @@ export default function Conferencia() {
           <label>
             Regime tributário do fornecedor{' '}
             {f.regimeOrigem === 'CONSULTA' ? (
-              <span className="etiqueta">conforme a fonte cadastral</span>
+              <span className="etiqueta" title={cadastro?.dados?.baseRegimeApurado ?? undefined}>
+                conforme a fonte cadastral
+              </span>
             ) : f.regime && f.regime !== 'NAO_INFORMADO' ? (
               <span className="etiqueta nao-confirmado">informado manualmente — não confirmado</span>
             ) : null}
@@ -284,6 +283,9 @@ export default function Conferencia() {
             aoMudar={(v) => setF((a) => ({ ...a, regime: v, regimeOrigem: 'MANUAL' }))}
           />
           <span className="ajuda">
+            {f.regimeOrigem === 'CONSULTA' && cadastro?.dados?.baseRegimeApurado
+              ? `Preenchido automaticamente: ${cadastro.dados.baseRegimeApurado}. `
+              : ''}
             Define as regras de retenção e qual calculadora oficial será usada (Regime Regular ou Simples Nacional).
           </span>
         </div>

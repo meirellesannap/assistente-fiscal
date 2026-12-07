@@ -77,13 +77,12 @@ public class AnaliseFornecedor {
         var b = ItemConferencia.de(GRUPO, "Regime tributário do fornecedor")
                 .porque("O regime define se há retenções federais, como o ISS é tratado e qual motor oficial calcula a "
                         + "CBS e o IBS.")
-                .confrontada("Regime informado × opção pelo Simples Nacional na fonte cadastral")
+                .confrontada("Regime informado × fonte cadastral (opção pelo Simples/MEI e regime declarado à Receita)")
                 .fundamentacao(new Fundamentacao("LC 123/2006", "Simples Nacional",
                         "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm"));
-        if (d != null && d.opcaoSimples() != null) {
-            Regime fonte = Boolean.TRUE.equals(d.opcaoMei()) ? Regime.MEI
-                    : d.opcaoSimples() ? Regime.SIMPLES_NACIONAL : Regime.REGIME_REGULAR;
-            b.fonte(d.fonte()).esperado(ctx.descricaoRegime());
+        if (d != null && d.regimeApurado() != null) {
+            Regime fonte = Regime.valueOf(d.regimeApurado());
+            b.fonte(d.fonte()).esperado(ctx.descricaoRegime() + " — " + d.baseRegimeApurado());
             boolean conflito = declarado != null && declarado != Regime.NAO_INFORMADO && !compativel(declarado, fonte);
             if (conflito) {
                 return b.apresentado(rotulo(declarado) + " (informado)").status(Status.DIVERGENTE)

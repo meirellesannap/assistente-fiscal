@@ -22,13 +22,18 @@ As versões em uso aparecem em tempo real na página **Sobre a ferramenta** (`GE
 
 | Dado | Fonte | Observação |
 |---|---|---|
-| CNPJ (razão social, situação e motivo, início das atividades, natureza jurídica, porte, capital social, endereço, CNAEs, opção e exclusão do Simples/MEI, regime tributário declarado por ano, quadro de sócios) | [BrasilAPI](https://brasilapi.com.br) ou [Minha Receita](https://minhareceita.org), configurável | Ambos **redistribuem os dados abertos do CNPJ publicados pela Receita Federal**; não são serviços da Receita. A defasagem depende da publicação mensal dos dados abertos. A ferramenta mostra a fonte e a data da consulta e marca a fonte como não oficial. |
+| CNPJ (razão social, situação e motivo, município, natureza jurídica, CNAEs, opção e exclusão do Simples/MEI, regime tributário declarado por ano) | [BrasilAPI](https://brasilapi.com.br) ou [Minha Receita](https://minhareceita.org), configurável | Ambos **redistribuem os dados abertos do CNPJ publicados pela Receita Federal**; não são serviços da Receita. A defasagem depende da publicação mensal dos dados abertos. A ferramenta mostra a fonte e a data da consulta e marca a fonte como não oficial. |
 | CNAE | [IBGE — CONCLA](https://concla.ibge.gov.br/) (API `servicodados.ibge.gov.br/api/v2/cnae`) | Classificação oficial; apenas descritiva. |
 
 **Regime tributário (Lucro Real, Presumido, Arbitrado):** vem do conjunto "Regime Tributário" dos dados abertos, formado
 pelo que cada empresa declarou na ECF. A Receita publica esse dado no ano seguinte ao da declaração, então ele mostra o
 regime de anos anteriores e não garante o regime atual; a ferramenta exibe o ano de cada informação e esse aviso. A opção
-pelo Simples/MEI é atualizada com mais frequência e é a única informação de regime usada na conferência.
+pelo Simples/MEI é atualizada com mais frequência.
+
+**Regime preenchido automaticamente** (`RegimeCadastral`): (1) opção pelo MEI ou pelo Simples registrada na fonte;
+(2) se a fonte não traz a opção, mas a empresa declarou Lucro Real, Presumido, Arbitrado ou Imune/Isenta nos últimos 3 anos
+publicados, regime regular (optantes do Simples não entregam ECF); (3) caso contrário, o analista informa. A tela mostra
+em que informação o preenchimento se baseou, e o analista pode alterar. Endereço, capital social e sócios não são exibidos.
 
 A consulta oficial e em tempo real ao cadastro do CNPJ exige convênio/credenciamento com a Receita Federal (ex.: API
 CNPJ do Serpro/Receita), o que depende de autorização e contratação pela empresa. Ver

@@ -57,9 +57,8 @@ public class ConferenciaService {
 
         Regime regime;
         String origem;
-        if (cad.dados() != null && cad.dados().opcaoSimples() != null) {
-            regime = Boolean.TRUE.equals(cad.dados().opcaoMei()) ? Regime.MEI
-                    : cad.dados().opcaoSimples() ? Regime.SIMPLES_NACIONAL : Regime.REGIME_REGULAR;
+        if (cad.dados() != null && cad.dados().regimeApurado() != null) {
+            regime = Regime.valueOf(cad.dados().regimeApurado());
             origem = "CONSULTA";
         } else if (req.fornecedor().regime() != null && req.fornecedor().regime() != Regime.NAO_INFORMADO) {
             regime = req.fornecedor().regime();

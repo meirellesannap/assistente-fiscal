@@ -74,13 +74,11 @@ class CnpjServiceTest {
         assertNull(d.motivoSituacaoCadastral(), "'SEM MOTIVO' não é exibido");
         assertEquals("2005-11-03", d.dataInicioAtividade());
         assertEquals("MATRIZ", d.matrizFilial());
-        assertEquals(new java.math.BigDecimal("150000.5"), d.capitalSocial());
-        assertEquals("RUA DAS FLORES, 100, CENTRO", d.endereco());
         assertEquals("2019-12-31", d.dataExclusaoSimples());
         assertEquals(2, d.regimesTributarios().size(), "escrituração de SCP é descartada");
         assertEquals(2024, d.regimesTributarios().get(0).ano(), "ano mais recente primeiro");
         assertEquals("LUCRO REAL", d.regimesTributarios().get(0).formaTributacao());
-        assertEquals("FULANO FICTICIO", d.socios().get(0).nome());
+        assertEquals("REGIME_REGULAR", d.regimeApurado());
     }
 
     @Test
@@ -91,9 +89,7 @@ class CnpjServiceTest {
         var d = service.consultar("11222333000181").dados();
         assertEquals(2023, d.regimesTributarios().get(0).ano());
         assertEquals("LUCRO PRESUMIDO", d.regimesTributarios().get(0).formaTributacao());
-        assertTrue(d.socios().isEmpty());
-        assertNull(d.capitalSocial());
-        assertNull(d.endereco());
+        assertNull(d.dataInicioAtividade());
     }
 
     @Test

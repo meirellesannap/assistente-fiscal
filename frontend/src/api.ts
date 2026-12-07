@@ -130,13 +130,11 @@ export interface DadosCadastrais {
   motivoSituacaoCadastral?: string;
   situacaoEspecial?: string;
   dataSituacaoEspecial?: string;
-  capitalSocial?: number | null;
-  endereco?: string;
-  cep?: string;
   dataOpcaoMei?: string;
   dataExclusaoMei?: string;
   regimesTributarios?: { ano?: number | null; formaTributacao: string }[];
-  socios?: { nome: string; qualificacao?: string; dataEntrada?: string }[];
+  regimeApurado?: 'MEI' | 'SIMPLES_NACIONAL' | 'REGIME_REGULAR' | null;
+  baseRegimeApurado?: string | null;
   fonte?: Fonte;
   aviso?: string;
 }
